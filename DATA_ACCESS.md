@@ -11,4 +11,4 @@ Biosphere 2 restricts redistribution of research datasets. This private reposito
 
 I. Gabitov, *Data Integrity, Sensor Failure Forensics, and Spectral Evidence of the Biosphere 2 LEO Subsurface CO₂ Array*, B2 Inverse Dynamics Project, 14 September 2026, internal report. Its local filename is `LEO_CO2_sensor_audit_2026-06-30.pdf` and its verified SHA-256 is `cf669565bdd817e6199e35bc78984c680973da01f6a7b851588a246be32a9560`. The audit motivates this work. Independent maintenance and fault labels for the pilot are unavailable.
 
-The two progress reports are archived as the original four-page PDFs. Their original LaTeX sources have not been located. The dated reports, earlier drafts and notebooks retain their original wording and status.
+Both four-page progress reports were prepared in the original ECE 639 project chat and saved as PDFs. PDF is their only source format in this project. The dated reports, earlier drafts and notebooks retain their original wording and status.

@@ -1,0 +1,4 @@
+detector,cut,alarm_when,calibration_windows,calibration_alarms
+Concentration,624.666582625,mean > cut,2049,102
+Gaussian LRT,-10433218.0801,log LRT > cut,2049,102
+Low variance,106.218839136,variance < cut,2049,102

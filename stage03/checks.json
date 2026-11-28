@@ -1,0 +1,28 @@
+{
+  "max_mean_error_ppm": 1.1368683772161603e-13,
+  "max_variance_error_ppm2": 5.968558980384842e-13,
+  "calendar_days": 23,
+  "source_windows": 136,
+  "block_days": 3,
+  "resamples": 6000,
+  "seed": 63903,
+  "input_sha256": {
+    "data/stage01_2026-10-29/selected_points.parquet": "86ee522573a9de61c90060a476bb26ff92dfe5f1df07471653528cfd12f61640",
+    "tables/stage01_2026-10-29/selected_window_features.parquet": "4d49efda74eac496e94446179dc42e2d10fd7c4508e2d7014a11dc1972f22f1b",
+    "data/stage02_2026-10-30/models_and_config.json": "e0cb0e9617ac1aae3dd44182dcd43071d08638d4bab63a405272c9ccf906e82c",
+    "tables/stage02_2026-10-30/real_calibration_thresholds.csv": "b443494df4d0957da17844cfca66cd7e5130bc3c815d433a2fa38d438e13bd5a"
+  },
+  "calibration_windows": 2049,
+  "window_n": 16,
+  "evaluation_first_start": "2026-10-07 04:00:00",
+  "evaluation_last_end": "2026-10-29 22:30:02",
+  "training_windows_by_sensor": {
+    "1004": 267,
+    "1005": 267,
+    "1020": 267
+  },
+  "field_score_matches_direct_log_likelihood": true,
+  "raw_samples_match_saved_window_statistics": true,
+  "mean_threshold_decisions_invariant": true,
+  "chronological_partitions_disjoint": true
+}
