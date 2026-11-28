@@ -10,5 +10,7 @@ ECE 639 · Аризонский университет · Dimitri Bolt · осе
 | Progress Report | [Русский](progress/ECE639_CO2_Progress_Report_RU.pdf) · [English](progress/ECE639_CO2_Progress_Report_EN.pdf) |
 | Этап 1. Подготовка и описание данных | [Результаты](output/ece639_co2/01_data_preparation.ipynb) · [Отчёт](output/ece639_co2/reports/stage01_report_ru.md) |
 | Этап 2. Гауссовский детектор | [Результаты](output/ece639_co2/02_gaussian_lrt.ipynb) · [Отчёт](output/ece639_co2/reports/stage02_report_ru.md) · [Математический вывод](output/ece639_co2/details/02_gaussian_lrt_derivation.md) |
+| Этап 3. Устойчивость на реальных окнах | [Отчёт на русском](stage03/REPORT_RU.md) · [English](stage03/REPORT_EN.md) · [Результаты](stage03/03_robustness.ipynb) |
+| Презентация | [PDF](presentation/ECE639_CO2_Detection.pdf) · [LaTeX](presentation/main.tex) · [Показ с видео](presentation/play.html) · [Текст выступления и пояснения](presentation/README.md) |
 
-[Источник данных и воспроизведение](DATA_ACCESS.md) · [Реестр файлов и контрольные суммы](provenance/original_files.json) · [План исследования](ROADMAP.md)
+[Материалы и проверки](REVIEW.md) · [Источник данных и воспроизведение](DATA_ACCESS.md) · [Реестр файлов и контрольные суммы](provenance/original_files.json) · [План исследования](ROADMAP.md)

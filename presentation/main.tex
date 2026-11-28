@@ -1,0 +1,284 @@
+% !TeX program = pdflatex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[default]{sourcesanspro}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{Ink}{HTML}{172E40}
+\definecolor{Teal}{HTML}{087B79}
+\definecolor{Clay}{HTML}{A44425}
+\definecolor{Mist}{HTML}{E2F1EE}
+\definecolor{Slate}{HTML}{4D6370}
+\definecolor{Line}{HTML}{D3DFDF}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{frametitle}{\vspace{3mm}\usebeamerfont{frametitle}\insertframetitle\par}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hspace{7mm}{\color{Slate}\scriptsize ECE 639 \enspace$\cdot$\enspace Biosphere 2, Landscape Evolution Observatory}\hfill{\color{Teal}\scriptsize\insertframenumber}\hspace{7mm}}\vskip2mm}
+\newcommand{\co}{CO\textsubscript{2}}
+\newcommand{\captext}[1]{\par\noindent{\scriptsize\color{Slate}#1\par}}
+\newcommand{\subhead}[1]{\par\noindent{\color{Teal}\bfseries #1}\par}
+\newcommand{\numkey}[1]{{\color{Teal}\fontsize{27}{29}\selectfont\bfseries #1}\par}
+\newcommand{\bignum}[1]{{\color{Teal}\fontsize{23}{25}\selectfont\bfseries #1}}
+\newcommand{\gap}{\par\vspace{2.4mm}}
+\newcommand{\breakline}{\par\vspace{1.5mm}{\color{Line}\rule{\linewidth}{.45pt}}\par\vspace{1.5mm}}
+\newcommand{\photo}[1]{\includegraphics[width=\linewidth,height=6.15cm,keepaspectratio]{assets/#1}}
+\newcommand{\src}[2]{\href{#1}{\color{Teal}#2}}
+\title{Statistical Detection of Unreliable CO2 Sensor Records at Biosphere 2}
+\author{Dimitri Bolt}
+\subject{ECE 639. Detection and Estimation in Engineering Systems}
+\date{Fall 2026}
+\hypersetup{pdftitle={Statistical Detection of Unreliable CO2 Sensor Records at Biosphere 2},pdfauthor={Dimitri Bolt},colorlinks=false}
+\begin{document}
+\begin{frame}[plain]
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.54\textwidth}
+{\small\color{Teal}\bfseries ECE 639\enspace$\cdot$\enspace Fall 2026}\par\vspace{5mm}
+{\fontsize{23}{24}\selectfont\bfseries Statistical Detection of Unreliable \co{} Sensor Records at Biosphere 2\par}
+\vspace{4mm}{\large Dimitri Bolt}\par
+\captext{Detection and Estimation in Engineering Systems\\University of Arizona}
+\end{column}
+\begin{column}{.42\textwidth}\centering
+\includegraphics[width=\linewidth,height=7.1cm,keepaspectratio]{assets/biosphere.jpg}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Biosphere 2: a laboratory for Earth and space}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.41\textwidth}\photo{leo.jpg}\end{column}
+\begin{column}{.55\textwidth}
+\subhead{An experiment in self-sufficiency}
+The facility was built to study self-sustaining environments for possible use in space.\gap
+\subhead{A controlled Earth-science laboratory}
+Today the Landscape Evolution Observatory (LEO) measures how water, gases and soil interact on three engineered basalt hillslopes.\gap
+\bignum{1,800+}\quad sensors and sampling devices \textbf{per hillslope}.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Which sensor records deserve a closer look?}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.48\textwidth}
+\subhead{One cross-section of LEO West}
+\begin{tikzpicture}[x=.90cm,y=.89cm,>=Latex]
+\fill[Mist] (0,0) rectangle (6,-4.2);
+\draw[Ink,thick] (0,0)--(6,0);
+\node[anchor=south west,text=Slate,font=\scriptsize] at (0,0) {basalt surface};
+\foreach \x/\name in {2/{x = 1 m},4.6/{x = 4 m}} {
+ \draw[Slate,dashed] (\x,0)--(\x,-3.8);
+ \node[text=Slate,font=\scriptsize] at (\x,-3.88){\name};}
+\foreach \y/\lab in {-.8/{5 cm},-2.55/{20 cm}} {
+ \node[text=Slate,anchor=west,font=\scriptsize] at (.07,\y){\lab};}
+\foreach \x/\y/\id in {2/-.8/1004,4.6/-.8/1005,2/-2.55/1020} {
+ \fill[Teal] (\x,\y) circle(3.0pt); \node[anchor=west,text=Ink,font=\small\bfseries] at (\x+.11,\y){\id};}
+\end{tikzpicture}
+\captext{Selected sensors at $y=18$ m. Depth schematic.}
+\end{column}
+\begin{column}{.47\textwidth}
+A nearly constant trace can reflect a stable environment or an instrument problem.\breakline
+Manual review across a large sensor network is slow. A statistical alarm can tell a researcher \textbf{which interval to inspect first}.\gap
+\captext{Motivation from Prof.\ Ildar Gabitov's internal sensor audit (2026).}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why can a questionable measurement matter?}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.62\textwidth}\includegraphics[width=\linewidth]{assets/lorenz.jpg}\end{column}
+\begin{column}{.34\textwidth}
+\subhead{Sensitive dependence}
+Two Lorenz trajectories start only $10^{-4}$ apart in $x$. Over time their predicted states diverge.\gap
+This motivates checking measurements that enter a nonlinear model.
+\end{column}
+\end{columns}
+\vspace{2mm}\captext{Separate mathematical illustration of Lorenz's convection model (1963). The sensor study measures alarm frequencies.}
+\end{frame}
+
+\begin{frame}{Can a four-hour window reveal an anomaly?}\relax
+{\large I test two patterns: a high plateau and a loss of variability at an ordinary concentration.}\par\vspace{5mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[Teal] (0,0) rectangle (6.63,.16); \fill[Clay] (6.67,0) rectangle (9.87,.16); \fill[Ink] (9.91,0) rectangle (13.25,.16);
+\foreach \x/\name/\range in {0/Training/{Aug 1--Sep 14},6.67/Calibration/{Sep 15--Oct 6},9.91/Evaluation/{Oct 7--29}} {
+ \node[anchor=north west,inner sep=0,font=\bfseries] at (\x,-.13){\name};
+ \node[anchor=north west,inner sep=0,font=\small,text=Slate] at (\x,-.63){\range};}
+\end{tikzpicture}
+\vspace{4mm}\par
+\begin{columns}[onlytextwidth,t]
+\begin{column}{.30\textwidth}\subhead{1004}Variable reference\end{column}
+\begin{column}{.30\textwidth}\subhead{1005}High plateau candidate\end{column}
+\begin{column}{.32\textwidth}\subhead{1020}Additional field sensor\end{column}
+\end{columns}
+\vspace{4mm}\captext{2026, America/Phoenix. A window has 16 readings at a nominal 15-minute cadence (first to last, about 3 h 45 min). Four-hour guards protect the split boundaries.}
+\end{frame}
+
+\begin{frame}{What does a high plateau look like?}
+\begin{columns}[onlytextwidth,t]
+\begin{column}{.50\textwidth}\centering\subhead{1004 \quad Variable reference}\end{column}
+\begin{column}{.50\textwidth}\centering\subhead{1005 \quad Plateau candidate}\end{column}
+\end{columns}
+\begin{center}\includegraphics[width=.85\textwidth,height=3.72cm,keepaspectratio]{assets/ordinary_centered.jpg}\end{center}
+\small Both traces use the same vertical scale after subtracting their daily means. The right-hand sensor sits near 5,000 ppm with little variation.
+\par\gap\captext{20 August 2026. Stage 1, Fig.\ 3 (centered panels). The companion player also shows a moving window across a separate, historical 1006 transition.}
+\end{frame}
+
+\begin{frame}{Two numbers describe a Gaussian window}
+\begin{columns}[onlytextwidth,t]
+\begin{column}{.48\textwidth}\subhead{Level}\vspace{-1mm}
+\[
+m=\frac{1}{n}\sum_{i=1}^{n} y_i
+\]
+\small The mean records where the window sits, in ppm.
+\end{column}
+\begin{column}{.48\textwidth}\subhead{Variability}\vspace{-1mm}
+\[
+v=\frac{1}{n}\sum_{i=1}^{n}(y_i-m)^2
+\]
+\small The variance records how tightly the readings cluster, in ppm\textsuperscript{2}.
+\end{column}
+\end{columns}
+\breakline
+For independent Gaussian readings, $(m,v)$ is sufficient for the mean and variance. On field data, departures in shape and temporal dependence can leave information outside these two features.
+\end{frame}
+
+\begin{frame}{Three ways to flag an interval}
+\small
+\begin{tabular}{@{}p{3.32cm}p{5.50cm}p{4.56cm}@{}}
+\toprule
+\textbf{Rule} & \textbf{Alarm when} & \textbf{Pattern targeted}\\
+\midrule
+Concentration & $m>624.67$ ppm & High level\\[2mm]
+Field Gaussian LRT & $\log[p_1(\mathbf y)/p_0(\mathbf y)]>\gamma$ & High, narrow plateau\\[2mm]
+Low variance & $v<106.22$ ppm\textsuperscript{2} & Loss of local variability\\
+\bottomrule
+\end{tabular}
+\par\vspace{5mm}
+\subhead{Calibrate before evaluation}
+Training sets the two Gaussian models. The three cutoffs use the same 2,049 calibration windows from sensor 1004, targeting a 5\% reference alarm fraction.
+\end{frame}
+
+\begin{frame}{Which alternatives can the Gaussian LRT detect?}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.51\textwidth}\captext{Scenario B \enspace$\cdot$\enspace independent Gaussian draws, $n=16$}
+\includegraphics[width=\linewidth]{assets/roc_same_mean.jpg}\end{column}
+\begin{column}{.45\textwidth}
+\subhead{A \enspace High, narrow plateau}
+At the calibrated operating points, both rules detected 20,000 of 20,000 test windows.\gap
+\subhead{B \enspace Same mean, smaller SD}
+The LRT fitted to B detected 20,000 of 20,000. The upper mean rule detected zero.
+\end{column}
+\end{columns}
+\gap\captext{Stage 2 Monte Carlo. Markers show independent calibration operating points. Scenario B uses an alternative constructed for this simulation.}
+\end{frame}
+
+\begin{frame}{The field data challenge the Gaussian model}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.42\textwidth}
+\subhead{Correlation changes calibration}
+At $n=16$, adding AR(1) correlation $\rho=0.61$ raised the simulated Scenario A LRT false-alarm rate to \textbf{19.76\%} at the i.i.d.\ cutoff. Recalibration gave \textbf{5.44\%}.\gap
+\captext{Target 5\%. Stage 2, simulated null windows.}
+\end{column}
+\begin{column}{.54\textwidth}
+\includegraphics[width=\linewidth,height=3.69cm,keepaspectratio]{assets/window_mean_fit.jpg}
+\par\small Sensor 1004 window means had SD \textbf{37.23 ppm}. Independence predicts \textbf{10.20 ppm}.
+\end{column}
+\end{columns}
+\gap\captext{Training windows. Bars show observed means, orange shows the i.i.d.\ prediction, dots show a Gaussian fitted to the window means.}
+\end{frame}
+
+\begin{frame}{A quiet window can keep its original mean}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.58\textwidth}
+\includegraphics[width=\linewidth]{assets/controlled.jpg}\par
+\captext{136 non-overlapping windows from 1004, paired across all four conditions.}
+\end{column}
+\begin{column}{.38\textwidth}
+\subhead{Halving the window SD}
+\numkey{6 $\rightarrow$ 122}
+of 136 windows flagged by the low-variance rule.\gap
+\small Both Stage 2 rules retained the same \textbf{3 of 136} alarms.
+\end{column}
+\end{columns}
+\gap\small $y_i^{(\lambda)}=m+\lambda(y_i-m)$ fixes the mean and scales the variance by $\lambda^2$.
+\end{frame}
+
+\begin{frame}{Which real records raised alarms?}
+\begin{columns}[onlytextwidth,c]
+\begin{column}{.52\textwidth}
+\subhead{October 2026 field application}
+\small Both Stage 2 rules agreed on all 2,144 rolling windows per sensor.\gap
+\begin{tabular}{@{}lrr@{}}
+\toprule Sensor & Alarms & Fraction\\ \midrule
+1004 & 61 & 2.85\%\\
+1005 & 2,144 & 100\%\\
+1020 & 2,144 & 100\%\\ \bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.44\textwidth}
+\subhead{Historical illustration}
+\includegraphics[width=\linewidth]{assets/historical_trace.jpg}\\[-.3mm]
+\includegraphics[width=\linewidth]{assets/historical_score.jpg}
+\captext{1006, 18 June 2021. Measured concentration above, fixed 2026 detector score below.}
+\end{column}
+\end{columns}
+\gap\small The field counts describe intervals to review. Independent maintenance or calibration labels are unavailable.
+\end{frame}
+
+\begin{frame}{From the course pilot to the larger CO\texorpdfstring{\textsubscript{2}}{2} study}\relax
+{\large I have incorporated this pilot into the broader Biosphere 2 \co{} study. I will continue it \textbf{under Prof.\ Ildar Gabitov's supervision}.}\par\gap
+\begin{columns}[onlytextwidth,t]
+\begin{column}{.28\textwidth}\numkey{14}\small planned vertical profiles\end{column}
+\begin{column}{.23\textwidth}\numkey{3}\small depths per profile\end{column}
+\begin{column}{.44\textwidth}\numkey{$\sim$14 years}\small of measurements across the LEO array\end{column}
+\end{columns}
+\breakline
+\small Map three-depth coverage, calibrate each depth on earlier dates, then compare alarms across depths in later years. Flagged periods will accompany the \co{} gradients used in transport analysis.\gap
+\captext{The multi-slope audit spans June 2012--May 2026. The frozen West archive begins in September 2013. Simultaneous usable records vary by profile.}
+\end{frame}
+
+\begin{frame}{Appendix A \enspace Gaussian likelihood and sufficiency}
+For $y_i\stackrel{\mathrm{iid}}{\sim}\mathcal{N}(\mu,\sigma^2)$,
+\[
+\sum_i (y_i-\mu)^2=nv+n(m-\mu)^2.
+\]
+The likelihood factors through $(m,v)$. For two fixed models,
+\[
+\log\Lambda=n\log\!\frac{\sigma_0}{\sigma_1}
++\frac n2\left[\frac{v+(m-\mu_0)^2}{\sigma_0^2}
+-\frac{v+(m-\mu_1)^2}{\sigma_1^2}\right].
+\]
+\small The Neyman--Pearson rule rejects for large $\Lambda$ at a specified null size. When the model changes, the same score may still be computed. Its operating characteristics require new evidence.
+\end{frame}
+
+\begin{frame}{Appendix B \enspace Empirical versus model quantiles}
+\begin{center}\includegraphics[height=5.77cm,width=.91\textwidth,keepaspectratio]{assets/qq.jpg}\end{center}
+\captext{Training data. Row labels give sensor IDs. Columns show readings, means and window variances. The variance reference is scaled $\chi^2_{15}$.}
+\end{frame}
+
+\begin{frame}{Appendix C \enspace Paired uncertainty}
+\small Change in the low-variance alarm fraction relative to the same 136 original windows.\gap
+\begin{center}\begin{tabular}{@{}lrrr@{}}
+\toprule Remaining SD & Alarms & Change (pp) & 95\% interval (pp)\\ \midrule
+Original & 6/136 & 0 & Reference\\
+$1/2$ & 122/136 & +85.3 & [79.6, 90.6]\\
+$1/4$ & 135/136 & +94.9 & [90.5, 98.5]\\
+$1/10$ & 136/136 & +95.6 & [92.0, 98.6]\\
+\bottomrule\end{tabular}\end{center}
+\gap Three consecutive dates per circular bootstrap block. All conditions for a sampled window travel together. The 6,000 replicates condition on frozen cutoffs and this 23-day exploratory record.
+\end{frame}
+
+\begin{frame}{Appendix D \enspace Sources and acknowledgments}
+\small
+\subhead{Facility and measurements}
+University of Arizona, \src{https://biosphere2.org/about/about-biosphere-2}{Biosphere 2 history} and \src{https://biosphere2.org/research/research-initiatives/landscape-evolution-observatory-leo}{Landscape Evolution Observatory}. Data for this study were provided by the Landscape Evolution Observatory Project, Biosphere 2, University of Arizona.\gap
+\subhead{Research and illustrations}
+I.\ Gabitov, \textit{Data Integrity, Sensor Failure Forensics, and Spectral Evidence of the Biosphere 2 LEO Subsurface CO\textsubscript{2} Array} (internal audit, 2026). E.\ N.\ Lorenz, \textit{Deterministic Nonperiodic Flow} (1963). Statistics and plots use the archived ECE 639 project results.\gap
+\subhead{Photography and tools}
+Exterior: CGP Grey. LEO slope: Katja Schulz. Both photographs are cropped and licensed CC BY 2.0. Source links and full credits accompany the deck. AI assistance was used for analysis code, drafting and presentation preparation.
+\end{frame}
+\end{document}

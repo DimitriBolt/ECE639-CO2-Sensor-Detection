@@ -10,7 +10,9 @@ Can a four-hour window of CO₂ readings flag an unusual level or a loss of vari
 | Progress report | [English](progress/ECE639_CO2_Progress_Report_EN.pdf) · [Русский](progress/ECE639_CO2_Progress_Report_RU.pdf) |
 | Stage 1 · preparation, availability and time series | [Results notebook](output/ece639_co2/01_data_preparation.ipynb) · [Report](output/ece639_co2/reports/stage01_report_ru.md) |
 | Stage 2 · Gaussian detection | [Results notebook](output/ece639_co2/02_gaussian_lrt.ipynb) · [Report](output/ece639_co2/reports/stage02_report_ru.md) · [Derivation](output/ece639_co2/details/02_gaussian_lrt_derivation.md) |
+| Stage 3 · robustness on real windows | [English](stage03/REPORT_EN.md) · [Русский](stage03/REPORT_RU.md) · [Results notebook](stage03/03_robustness.ipynb) |
+| Presentation | [PDF](presentation/ECE639_CO2_Detection.pdf) · [LaTeX](presentation/main.tex) · [Offline player](presentation/play.html) · [Script, notes and animations](presentation/README.md) |
 
-[Data access and reproduction](DATA_ACCESS.md) · [Original file inventory and hashes](provenance/original_files.json) · [Research plan](ROADMAP.md)
+[Review package and checks](REVIEW.md) · [Data access and reproduction](DATA_ACCESS.md) · [Original file inventory and hashes](provenance/original_files.json) · [Research plan](ROADMAP.md)
 
 Data for this study were provided by the Landscape Evolution Observatory Project, Biosphere 2, University of Arizona.

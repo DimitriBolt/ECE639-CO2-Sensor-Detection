@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECE 639 · Biosphere 2 CO₂ sensor detection</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;height:100%} body{font:16px system-ui,sans-serif;color:#eaf1f2;background:#152733;display:flex;flex-direction:column}
+main{flex:1;min-height:0;display:grid;place-items:center;padding:7px} #slide{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+nav{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;padding:.55rem;background:#0c1c26}
+button{font:inherit;color:#eef6f7;background:#24424e;border:1px solid #6d8791;border-radius:.35rem;padding:.42rem .8rem;cursor:pointer}
+button:disabled{opacity:.38;cursor:default}button:focus-visible{outline:3px solid #ffbf75;outline-offset:2px}
+#clip{background:#12756f} #count{min-width:6.4rem;text-align:center;font-variant-numeric:tabular-nums}
+dialog{background:#10232e;color:white;border:1px solid #739098;border-radius:.5rem;width:min(1000px,95vw);padding:.7rem}
+dialog::backdrop{background:#06121ce8}dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem;gap:.6rem}
+video{width:100%;max-height:74vh;background:black;display:block} @media(max-width:600px){nav{gap:.28rem}button{padding:.38rem;font-size:.88rem}}
+</style>
+<body><main><img id="slide" alt=""></main>
+<nav aria-label="Presentation controls"><button id="previous" aria-label="Previous slide">← Back</button><output id="count" aria-live="polite"></output>
+<button id="next" aria-label="Next slide">Next →</button><button id="clip" hidden>▶ Play clip</button><button id="full">Full screen</button></nav>
+<dialog id="movie"><header><strong id="movieTitle"></strong><button id="closeMovie">Close clip</button></header><video id="video" controls playsinline></video></dialog>
+<script>
+const pages=/* SLIDE_DATA */ null;
+const clips=/* CLIP_DATA */ null;
+const el=id=>document.getElementById(id);
+const movie=el("movie"), video=el("video");
+let current=1;
+function render(){
+  const raw=location.hash.slice(1);
+  current=Math.max(1,Math.min(pages.length, /^\d+$/.test(raw)?Number(raw):1));
+  el("slide").src=pages[current-1];
+  el("slide").alt="ECE 639 presentation slide "+current+" of "+pages.length;
+  el("count").textContent=current+" / "+pages.length;
+  el("previous").disabled=current===1; el("next").disabled=current===pages.length;
+  el("clip").hidden=!clips[current];
+}
+function go(step){const n=Math.max(1,Math.min(pages.length,current+step));if(n!==current)location.hash=String(n)}
+function playClip(){
+  const clip=clips[current];if(!clip)return;
+  el("movieTitle").textContent=clip.title;video.src=clip.video;movie.showModal();
+  video.play().catch(()=>{video.controls=true});
+}
+function fullscreen(){
+  if(!document.fullscreenEnabled){el("full").hidden=true;return}
+  (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});
+}
+el("previous").onclick=()=>go(-1);el("next").onclick=()=>go(1);el("clip").onclick=playClip;el("full").onclick=fullscreen;
+el("closeMovie").onclick=()=>movie.close();
+movie.addEventListener("close",()=>{video.pause();video.removeAttribute("src");video.load();el("clip").focus()});
+addEventListener("hashchange",render);
+addEventListener("keydown",e=>{
+  if(movie.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(1)}
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(-1)}
+  if(e.key.toLowerCase()==="v"&&clips[current]){e.preventDefault();playClip()}
+  if(e.key.toLowerCase()==="f"){e.preventDefault();fullscreen()}
+});
+render();
+</script></body></html>

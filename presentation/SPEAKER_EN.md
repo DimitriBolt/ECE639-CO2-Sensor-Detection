@@ -1,0 +1,67 @@
+# English speaker script
+
+**Main talk, slides 1–13.** Budget about nine minutes, including a short clip. The four appendix slides are available for questions. [PDF](ECE639_CO2_Detection.pdf) · [Animation player](play.html) · [Пояснения по-русски](NOTES_RU.md)
+
+### 1. Statistical detection of unreliable CO₂ records · 0:00–0:28
+
+Can a carbon dioxide sensor look perfectly calm when its record deserves a closer look? I studied that question at Biosphere 2 using a short window of measurements. My task was to take a mathematical idea from detection theory, apply it to actual sensor records, and find out which kinds of unusual behavior it can recognize. I will show one case where a familiar detector works and another where a simpler statistic tells us more.
+
+### 2. A laboratory for Earth and space · 0:28–1:05
+
+Biosphere 2 began as an experiment in the self-sustaining environments that people might one day need in space. Today it provides a controlled setting for Earth science. The photograph shows part of the Landscape Evolution Observatory. Each of its three artificial basalt hillslopes has more than eighteen hundred sensors and sampling devices. These instruments follow the movement of water and gases through a landscape. Reviewing that volume of measurements by hand is a practical challenge.
+
+### 3. The reliability problem · 1:05–1:42
+
+Look at the two green dots in the left profile. They measure carbon dioxide at different depths at the same location. The sensor to their right samples another position on the West slope. A nearly constant record poses an immediate question. Is the soil environment really stable, or has the instrument stopped tracking changes? Professor Ildar Gabitov documented suspicious patterns in his audit. I use an alarm to identify a specific interval that deserves a second look.
+
+### 4. Why a questionable measurement matters · 1:42–2:16
+
+This illustration comes from Lorenz's model of convection. I started the same three equations twice, changing the initial value of one variable by only one ten-thousandth. At the beginning the two traces are almost indistinguishable. Later their peaks occur at different times. The example shows how an input discrepancy can matter when interpreting a nonlinear model. It provides motivation for checking measurements. The sensor experiment itself estimates alarm frequencies and does not measure that dynamical effect.
+
+### 5. Research question and experimental data · 2:16–2:57
+
+I asked whether sixteen consecutive readings can distinguish a high plateau or reveal a loss of variation at an ordinary level. At the nominal cadence, that is one four-hour observation window. I used a ninety-day extract from West, with the time boundaries shown here. Sensor 1004 supplied the variable reference and sensor 1005 supplied a candidate plateau. Sensor 1020 provided an additional application. Model fitting came first, calibration used later dates, and evaluation used October. The analysis kept gaps and required complete windows.
+
+### 6. What an anomaly can look like · 2:57–3:33
+
+These two series come from the same August day. I subtracted each sensor's daily mean and plotted the residuals on the same scale. Sensor 1004 moves by tens of parts per million. Sensor 1005 stays near its daily mean, which was around five thousand parts per million. Both the high level and the small deviations make it interesting. A moving window that straddles the start of a plateau can temporarily have high variance even when the settled plateau is quiet.
+
+### 7. Two statistics from ECE 639 · 3:33–4:13
+
+The mean tells us where the window sits. The variance tells us how far the observations spread around that mean. For independent Gaussian readings with unknown mean and variance, the likelihood depends on the entire window through these two numbers. In that precise sense the pair is sufficient. Professor Changlong Wu asked whether the data actually follow such a model. If the distribution has an unusual tail, or if the order of the readings matters, the two summaries can lose information.
+
+### 8. Detector design · 4:13–4:56
+
+I compared three rules. The first flags a high average concentration. The second calculates a log likelihood ratio for the trained reference and high-plateau models. Both rules come from the earlier stage of the project. The third asks whether the window variance lies unusually low in the calibration data. All three cutoffs used the same 2,049 reference windows and a target of five percent. I froze them before this comparison. The variance cutoff corresponds to a standard deviation of about ten parts per million.
+
+### 9. Monte Carlo results · 4:56–5:40
+
+In the Gaussian simulation, each hypothesis supplied twenty thousand evaluation windows. When the alternative represented a high, narrow plateau, both detectors found every simulated example at their calibrated operating points. I then kept the alternative mean equal to the reference mean and reduced its variance. The likelihood ratio built for that alternative again detected every example, while the high-concentration rule detected none. These are deliberately well-separated simulated cases. The matched-mean likelihood ratio is different from the fixed high-plateau score used on field records.
+
+### 10. Correlation and non-Gaussian data · 5:40–6:26
+
+Two observations put the model into perspective. First, when simulated neighbors had correlation of point six one, the original high-plateau LRT threshold produced about twenty percent false alarms. Calibrating under the same dependence brought that figure back close to five percent. Second, look at the training window means for sensor 1004. Their measured standard deviation was thirty-seven parts per million. Independence predicted about ten. The observations move together or change level over time, and their distribution has a longer lower tail than the fitted Gaussian.
+
+### 11. Controlled variability loss · 6:26–7:28
+
+I therefore took 136 non-overlapping real windows from sensor 1004. Within each window I multiplied every deviation from its own mean by the same factor. Watch the line contract toward its mean. Halving that factor halves the standard deviation and divides the variance by four, with no Gaussian noise added. At half variability the lower-variance rule flagged 122 windows, compared with six originally. The two older rules still flagged the same three. The paired increase for the new rule was about eighty-five percentage points. These are controlled changes to actual measurements, with the original and modified versions always compared together.
+
+*Speaking cue: use the player on slide 11. The clip is about seven seconds and can run during the explanation.*
+
+### 12. Real field alarms · 7:28–8:08
+
+Here I return to the original October records. The earlier Stage 2 analysis used all eligible rolling windows, so its denominator is larger than the one in the paired experiment. Both field rules flagged 61 of 2,144 windows for sensor 1004 and every eligible window for 1005 and 1020. The small historical illustration on the right shows how a fixed score reacts to a separate transition. We have no independent service or calibration log to tell us which alarms correspond to physical failures.
+
+### 13. My next study under Prof. Gabitov · 8:08–9:05
+
+I have incorporated this mini-research project into a larger study of carbon dioxide transport at Biosphere 2. I will continue it under Professor Ildar Gabitov's supervision. My next target is fourteen vertical profiles with three sensors at different depths in each. The wider observatory record spans roughly fourteen years. I will first determine when all three depths have usable measurements. I will calibrate each depth on earlier periods, freeze the cutoffs, and compare alarms across depths in later years. That will let us mark questionable intervals before interpreting a vertical concentration gradient as evidence about transport. The pilot gives us a specific starting point: check how the readings vary as well as how high they are.
+
+## Optional responses to questions
+
+**14 · Sufficiency.** The within-window sum of squares plus the displacement of the mean accounts for the full quadratic term. Exact sufficiency follows for the independent Gaussian family. Physical failure probabilities need external labels.
+
+**15 · Q–Q plots.** Each row corresponds to a sensor. The left and middle columns compare with Gaussian reference quantiles. The right column compares variance with a scaled chi-square reference. Systematic curvature or separation from the diagonal shows where that reference fails.
+
+**16 · Paired uncertainty.** A sampled date carries every original window and all of its transformed versions together. Resampling blocks of three dates retains some serial dependence. The intervals condition on this record and the fitted cutoffs.
+
+**17 · Credits.** The facility and data are credited to Biosphere 2 and the Landscape Evolution Observatory. The audit, historical motivation, photographs and AI assistance are identified on the slide and in the source notes.
