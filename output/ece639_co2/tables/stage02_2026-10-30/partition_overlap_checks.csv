@@ -1,0 +1,10 @@
+sensorid,partition_a,partition_b,shared_timestamps
+1004,training,calibration,0
+1004,training,evaluation,0
+1004,calibration,evaluation,0
+1005,training,calibration,0
+1005,training,evaluation,0
+1005,calibration,evaluation,0
+1020,training,calibration,0
+1020,training,evaluation,0
+1020,calibration,evaluation,0

@@ -1,0 +1,25 @@
+{
+  "n_windows": [
+    4,
+    8,
+    16
+  ],
+  "service_max": -9999,
+  "positive_concentration_required": true,
+  "gap_factor": 1.5,
+  "min_step_factor": 0.5,
+  "plateau_mean_min_ppm": 3000,
+  "plateau_std_max_ppm": 10,
+  "low_variability_std_max_ppm": 1,
+  "plateau_fraction_for_category": 0.1,
+  "normal_min_coverage": 0.9,
+  "normal_min_median_std_ppm": 2,
+  "normal_max_high_fraction": 0.01,
+  "normal_max_low_variability_fraction": 0.05,
+  "intermittent_min_coverage": 0.8,
+  "selection_uses": "training dates only",
+  "train_end": "2026-09-15",
+  "calibration_end": "2026-10-07",
+  "embargo_hours": 4,
+  "labeling": "Exploratory descriptions, not an LRT or validated fault labels"
+}

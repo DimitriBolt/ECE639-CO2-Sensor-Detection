@@ -1,0 +1,54 @@
+[
+  {
+    "path": "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/pdf/ECE_639_Project_Proposal_CO2_Dimitri_Bolt.tex",
+    "sha256": "07539a3840baa1e89d13b0967d3e0a289a0b4ad57e593affaf37ee1bfca69baf"
+  },
+  {
+    "path": "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/ECE_639_syllabus.pdf",
+    "sha256": "6765354029a0b9f7ad0ff2bff44efcdf6e99bb079c1e70a12baccb950c9e3619"
+  },
+  {
+    "path": "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/ECE_639_lecture2.pdf",
+    "sha256": "755a520b110b3ad21a95235f29c132518936455034a67a84da512a1dbdd5ac15"
+  },
+  {
+    "path": "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/ECE_639_lecture3.pdf",
+    "sha256": "13a077c89d4dc7e31eb72a4b552ef4d5633803979574d9782a5e4c30251329e2"
+  },
+  {
+    "path": "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/ECE_639_lecture4.pdf",
+    "sha256": "7e86986f298771ae994337d04482ca22749a5ac798c2550e922372f82eb6ac53"
+  },
+  {
+    "path": "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/ECE_639_lecture6.pdf",
+    "sha256": "50490f5d58c1c8ef64ab320fb4ed2b685561af91a8a900e9b74fbb086ed345a0"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/Project_description/Papers/LEO_CO2_sensor_audit_2026-06-30.pdf",
+    "sha256": "cf669565bdd817e6199e35bc78984c680973da01f6a7b851588a246be32a9560"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/Project_description/sensorDB/Row_data/README.md",
+    "sha256": "b4bc7c248efb9f1f9b4be3b9dafa629744c4e07064ae98cf01fae6dd6993fab3"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/Sensors_Description/workflow_memory.md",
+    "sha256": "c35f29ed46a177df39a7c460c69bfd4b3ae9504ccdabac445a46180537ecb686"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/Project_description/sensorDB/co2_refresh.py",
+    "sha256": "31383cb296d81ff6887cb83911fb6b592397d674c6fc0b04a309e6cd222abb48"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/Project_description/sensorDB/basalt_co2_series.py",
+    "sha256": "d1dbfd70dac31f68ac1c5d22ed16738b14ad9cba4c03ad14ab9fda6cb285ec72"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/Project_description/sensorDB/sensorDB.py",
+    "sha256": "07700ded8539045e735a029926f1964b8f06bf8892850abbdb47411c994060db"
+  },
+  {
+    "path": "/home/dimitri/PycharmProjects/CO2Flux/scripts/update_co2_sheet.py",
+    "sha256": "9db718ca6497a229ab404fdb5b2048b9bf3febc3586c4b3de5b5bb057109348a"
+  }
+]

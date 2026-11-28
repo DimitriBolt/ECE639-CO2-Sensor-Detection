@@ -1,0 +1,9 @@
+file,title,data,script,future_use
+12_gaussian_density_models,Gaussian probability density models,Training MLE from saved 1004/1005 observations,scripts/stage02_figures.py,Methods: fixed working hypotheses
+13_lrt_decision_principle,Likelihood-ratio decision principle,"Scenario B; fixed model, independent calibration and evaluation simulations",scripts/stage02_figures.py,Methods: variance and distance from the common mean
+14_roc_curves,ROC curves,iid independent evaluation simulations; calibration operating points shown separately,scripts/stage02_figures.py,"Results: equal performance in A, variance information in B"
+15_detection_vs_window,Detection probability vs. window length,"iid simulations; 20,000 evaluation windows per hypothesis",scripts/stage02_figures.py,Results: ceiling effect at these training-based scales
+16_temporal_correlation_effect,Effect of temporal correlation,Independent Gaussian/AR1 calibration and test samples; pointwise Wilson intervals,scripts/stage02_figures.py,Model limitations: calibration is distribution-dependent
+17_real_measurements_and_alarms,Detectors applied to real measurements,"Saved evaluation windows October 7–29, 2026; 1004 calibration only",scripts/stage02_figures.py,Real-data illustration; alarm fractions are not fault detection probabilities
+18_historical_lrt_transition,Historical transition with fixed detector,Saved historical 1006 observations; no fitting on the transition,scripts/stage02_figures.py,"Presentation: measured signal, features, LRT and threshold"
+moving_window_lrt_1006,From a moving window to the LRT decision,"Saved real sensor 1006, June 18, 2021; fixed 2026 model/calibration; illustrative only",scripts/stage02_figures.py,Presentation: measured data versus computed decision

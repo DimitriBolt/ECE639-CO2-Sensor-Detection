@@ -1,0 +1,33 @@
+{
+  "start": "2026-08-01 00:00:00",
+  "end_inclusive": "2026-10-29 23:41:12",
+  "all_channels": 80,
+  "channels_with_recent_data": 76,
+  "basalt_channels": 48,
+  "raw_records": 442905,
+  "downloaded_rows": 153637,
+  "selected": [
+    [
+      1004,
+      "Ordinary variability candidate"
+    ],
+    [
+      1005,
+      "Persistent plateau candidate"
+    ],
+    [
+      1020,
+      "High plateau with intermittent excursions"
+    ]
+  ],
+  "classifications": {
+    "Suspected plateau": 37,
+    "Statistically normal": 11
+  },
+  "count_checks_all_passed": true,
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "script_sha256": "033ceaabd11cc9a6e827509abfa1a36edd6397e0775619f87a5746e2d5df15a0",
+  "proposal_sha256": "07539a3840baa1e89d13b0967d3e0a289a0b4ad57e593affaf37ee1bfca69baf"
+}

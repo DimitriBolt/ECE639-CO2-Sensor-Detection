@@ -1,0 +1,13 @@
+file,title,data,script,future_use
+01_sensor_availability,Daily sensor availability,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026; includes 4 channels without recent records",scripts/stage01_figures.py,Data / instrumentation
+02_selected_time_series,Selected sensor measurements,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026",scripts/stage01_figures.py,Results: observed regimes and freshness
+03_ordinary_vs_plateau,Ordinary variability vs. suspected plateau,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026; fixed training day August 20",scripts/stage01_figures.py,Results: level and variability are different features
+04_moving_mean,Moving-window mean,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026; training zoom August 20–22; complete windows stored in Parquet",scripts/stage01_figures.py,Methods / results: effect of window length
+05_moving_std,Moving-window std,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026; training zoom August 20–22; complete windows stored in Parquet",scripts/stage01_figures.py,Methods / results: effect of window length
+06_statistical_feature_space,Window mean and standard deviation,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026; every fourth overlapping window for display only",scripts/stage01_figures.py,Results: separation and high-variance plateau
+07_moving_variance,Moving-window variance,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026; training zoom August 20–22; complete windows stored in Parquet",scripts/stage01_figures.py,Methods / results: effect of window length
+08_temporal_correlation,Temporal correlation in contiguous blocks,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026",scripts/stage01_figures.py,Model assumptions: independence is not automatic
+09_conceptual_workflow,Conceptual statistical decision workflow,Schematic; no measured decision or synthetic performance curve,scripts/stage01_figures.py,Methods / presentation overview
+10_window_std_distributions,Distributions of window standard deviation,"SensorDB / saved 90-day snapshot: August 1–October 29, 2026",scripts/stage01_figures.py,Results: broad variability and potential model mismatch
+11_historical_transition,Historical transition to a high plateau,"Verified existing raw archive; sensor 1006, June 18, 2021",scripts/stage01_figures.py,Methods: window crossing a transition has high variance
+moving_window_1006.gif / .mp4,Moving observation window and statistical features,"Historical sensor 1006, June 18, 2021; verified local raw archive",scripts/stage01_figures.py,"Presentation: window straddles transition, then settles on plateau"

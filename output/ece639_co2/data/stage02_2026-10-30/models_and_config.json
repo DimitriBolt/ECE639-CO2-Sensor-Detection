@@ -1,0 +1,84 @@
+{
+  "config": {
+    "seed": 20261030,
+    "alpha": 0.05,
+    "simulation_calibration_windows": 20000,
+    "simulation_evaluation_per_hypothesis": 20000,
+    "n_values": [
+      4,
+      8,
+      16
+    ],
+    "rho": 0.61,
+    "model_h0_sensor": 1004,
+    "model_h1_sensor": 1005,
+    "application_only_sensor": 1020,
+    "threshold_method": "np.quantile(1-alpha, method=higher); alarm strictly > threshold",
+    "real_evaluation_name": "exploratory out-of-time evaluation",
+    "dates": {
+      "training": [
+        "2026-08-01",
+        "2026-09-15"
+      ],
+      "calibration": [
+        "2026-09-15",
+        "2026-10-07"
+      ],
+      "evaluation": [
+        "2026-10-07",
+        "2026-10-29 23:41:12"
+      ]
+    },
+    "seed_streams": {
+      "calibration_H0": 10,
+      "evaluation_H0": 20,
+      "evaluation_H1_A": 30,
+      "evaluation_H1_B": 40
+    },
+    "seed_key": "SeedSequence([20261030, n, dependence_id, role_id]); dependence_id 0=iid, 1=AR1"
+  },
+  "h0": {
+    "mu": 571.6889020810748,
+    "variance": 1664.6983628545274
+  },
+  "h1_A": {
+    "mu": 5000.2538766402595,
+    "variance": 14.680623823827098
+  },
+  "h1_B": {
+    "mu": 571.6889020810748,
+    "variance": 14.680623823827098
+  },
+  "sensor_estimates": [
+    {
+      "sensorid": 1004,
+      "observations": 4317,
+      "start": "2026-08-01 00:00:01",
+      "end": "2026-09-14 23:45:00",
+      "mu": 571.6889020810748,
+      "variance": 1664.6983628545274,
+      "sigma": 40.80071522479143,
+      "used_in_detector": true
+    },
+    {
+      "sensorid": 1005,
+      "observations": 4317,
+      "start": "2026-08-01 00:00:01",
+      "end": "2026-09-14 23:45:00",
+      "mu": 5000.2538766402595,
+      "variance": 14.680623823827098,
+      "sigma": 3.8315302196155385,
+      "used_in_detector": true
+    },
+    {
+      "sensorid": 1020,
+      "observations": 4317,
+      "start": "2026-08-01 00:00:01",
+      "end": "2026-09-14 23:45:00",
+      "mu": 6994.318685967339,
+      "variance": 15801.453635811029,
+      "sigma": 125.70383301956639,
+      "used_in_detector": false
+    }
+  ]
+}

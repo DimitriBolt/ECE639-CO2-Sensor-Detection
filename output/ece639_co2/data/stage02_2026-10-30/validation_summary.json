@@ -1,0 +1,23 @@
+{
+  "stage01_preservation": true,
+  "proposal_preserved": true,
+  "partition_disjoint": true,
+  "saved_windows_match_original_points": true,
+  "seed_stream_exact_replay": true,
+  "direct_and_feature_llr_match": true,
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "script_sha256": "613a5e74ada5af00973bb6611414b1eeaa7fff7f14d9a2e7e8e80b7b5941468c",
+  "input_sha256": {
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/data/stage01_2026-10-29/selected_points.parquet": "86ee522573a9de61c90060a476bb26ff92dfe5f1df07471653528cfd12f61640",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/tables/stage01_2026-10-29/selected_window_features.parquet": "4d49efda74eac496e94446179dc42e2d10fd7c4508e2d7014a11dc1972f22f1b",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/data/stage01_2026-10-29/analysis_config.json": "b313f93c8efc9009ae2b63cfc8b2aabb5f99bfafbb41288b2666f5d9ff15545c",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/tables/stage01_2026-10-29/historical_1006_points.csv": "e7c9fcab917b430a73702c785cc867c15629e4114721c63a3e1c4cdaf2ce74f9",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/tables/stage01_2026-10-29/historical_1006_windows.csv": "47c2ff36a10904d73fdbe241eed913020f7781f59dc4af0b54f5af885b5a6279",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/data/stage01_2026-10-29/ground_truth_status.json": "6e56774c893d30916be24a524a1402fd70c7b124ff35a5af7f5f50ce6d3e897b",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/ece639_co2/tables/stage01_2026-10-29/analysis_summary.json": "36b86781027d085a1ffa2a4026cb4b7c8969afa127da5eefcb2a025c75658cd7",
+    "/home/dimitri/Documents/ECE_639:_Detection _and_Estimation/output/pdf/ECE_639_Project_Proposal_CO2_Dimitri_Bolt.tex": "07539a3840baa1e89d13b0967d3e0a289a0b4ad57e593affaf37ee1bfca69baf"
+  }
+}

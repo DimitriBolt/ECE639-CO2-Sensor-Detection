@@ -1,0 +1,79 @@
+{
+  "archive_version": "20261002T061358Z-264980",
+  "archive_manifest_sha256": "2346fbb77db20ad2396d38d2b7d3577cca808ed2d6701d2a9ebc41c07949056c",
+  "timezone": "America/Phoenix",
+  "start": "2026-08-01 00:00:00",
+  "inclusive_end": "2026-10-29 23:41:12",
+  "source_parts": [
+    {
+      "file": "005c8940833a44dc/part-000000.parquet",
+      "sha256": "29b18d908dd04d56df461dad4eb204fcb261377fe40a1169467215ff2e776497",
+      "source": "existing_archive"
+    },
+    {
+      "file": "005c8940833a44dc/part-000001.parquet",
+      "sha256": "b0d69cd73887cf801682ed3d560ced80d9ffc14d5630179b8cedb1de07e65814",
+      "source": "existing_archive"
+    },
+    {
+      "file": "005c8940833a44dc/part-000002.parquet",
+      "sha256": "07f88889cc9d7742d7069e5a5163a580ced832bfae8b275456e50bf0a820e213",
+      "source": "existing_archive"
+    },
+    {
+      "file": "ba9517fce1354598/part-000000.parquet",
+      "sha256": "c6b49ac32bf9484819f9f8e3e17110da97d7c358584eae612ca637b50be6e22a",
+      "source": "existing_archive"
+    },
+    {
+      "file": "ba9517fce1354598/part-000001.parquet",
+      "sha256": "72aebf474d489534fc7a7f86c9920ed5782a2faad5269b868f915eb8d89c7038",
+      "source": "existing_archive"
+    },
+    {
+      "file": "ba9517fce1354598/part-000002.parquet",
+      "sha256": "f5c8257fdb4b7c4c9d3f94e17ead774ddd5e678194f062bf15bca5a5ec2ac037",
+      "source": "existing_archive"
+    },
+    {
+      "file": "544296fd42844199/part-000000.parquet",
+      "sha256": "85df1ce185c39c7ea6359f58ab64bc2dfa1e6c3d1183982d73d4583ddc64ec2e",
+      "source": "existing_archive"
+    },
+    {
+      "file": "ff957ea098e5412e/part-000000.parquet",
+      "sha256": "5ca497a37283f5ef98977df673c80aaccc3fd002024f783b6a01d097d36af55f",
+      "source": "existing_archive"
+    },
+    {
+      "file": "ae78b545f7df408f/part-000000.parquet",
+      "sha256": "49c664ff3db29c4b25ca8eee44b59e6d67498b88cc842844df3363141f1eb6cc",
+      "source": "existing_archive"
+    },
+    {
+      "file": "0ea16fa7ff204a74/part-000000.parquet",
+      "sha256": "d216954ea09a2755cd506755896d613b006a3d1337ebd1eef8202d1c518e85d2",
+      "source": "existing_archive"
+    },
+    {
+      "file": "raw_supplement/datavalues_0000.parquet",
+      "sha256": "905d01da022ff4e7e2d1cbd9386725f4aa87ddf9acb2cece506c97503969dce3",
+      "source": "read_only_supplement"
+    },
+    {
+      "file": "raw_supplement/datavalues_0001.parquet",
+      "sha256": "04417d0190e235e141ebab4d33c40526aa0db3aef2bd90e09ba6d71d914a714a",
+      "source": "read_only_supplement"
+    },
+    {
+      "file": "raw_supplement/datavalues_0002.parquet",
+      "sha256": "7d7ecf0490482c9c8cb2f797ba41df7d0fc7125f72c51765ff50587d708e963f",
+      "source": "read_only_supplement"
+    },
+    {
+      "file": "raw_supplement/datavalueslicor_0000.parquet",
+      "sha256": "4c5e203c6039ba73e870129c06bfdc0a9eba5281d19ea45318e0c572f837109e",
+      "source": "read_only_supplement"
+    }
+  ]
+}

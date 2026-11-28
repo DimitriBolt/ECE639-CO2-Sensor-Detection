@@ -1,0 +1,1 @@
+Initial exploratory outputs retained. Superseded by the reviewed outputs: corrected training-only selection and description of sensor 1020 (high plateau with excursions, not return to ordinary levels). Raw data and numerical window definitions were unchanged.

@@ -1,0 +1,5 @@
+{
+  "independent_maintenance_calibration_fault_log_available": false,
+  "basis": "Explicit user reply: Такой информации нет",
+  "consequence": "Only statistical anomaly descriptions; physical fault detection probabilities are not identifiable from these data alone."
+}

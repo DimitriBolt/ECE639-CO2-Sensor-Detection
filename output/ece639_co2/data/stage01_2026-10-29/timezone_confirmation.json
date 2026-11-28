@@ -1,0 +1,5 @@
+{
+  "measurement_timezone": "America/Phoenix",
+  "basis": "Explicit user confirmation in this task on 2026-10-29",
+  "transformation": "Interpret naive LOCALDATETIME as America/Phoenix; preserve original timestamps; no clock shift."
+}

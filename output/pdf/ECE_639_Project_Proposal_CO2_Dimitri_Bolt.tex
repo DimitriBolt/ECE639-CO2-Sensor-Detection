@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Statistical Detection of Unreliable CO2 Sensor Records at Biosphere 2},pdfauthor={Dimitri Bolt},pdfsubject={ECE 639 Final Project Proposal}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\begin{document}
+
+\begin{center}
+{\small ECE 639: Detection and Estimation in Engineering Systems\quad |\quad Fall 2026}
+
+\vspace{5pt}
+{\LARGE\bfseries Statistical Detection of Unreliable\\[2pt]
+CO\textsubscript{2} Sensor Records at Biosphere 2}
+
+\vspace{7pt}
+{\large Dimitri Bolt}\par
+\vspace{2pt}
+{\small Final Project Proposal \quad | \quad September 22, 2026}
+\end{center}
+\vspace{3pt}
+
+\textbf{Problem and motivation.}
+The Landscape Evolution Observatory (LEO) at Biosphere 2 uses subsurface CO\textsubscript{2}
+measurements to study gas transport through engineered basalt hillslopes. The reliability of
+these records has long been discussed by Biosphere 2's senior leadership, and the
+facility has a direct interest in resolving this issue. Prof.\ Ildar Gabitov's recent audit~[1]
+documents saturation plateaus, intermittent output, and loss of diurnal variability.
+This provides a foundation for the proposed study, while leaving open the development and
+validation of statistical decision rules with quantified false-alarm and missed-detection rates.
+
+\textbf{Research question and scope.}
+Can a short window of CO\textsubscript{2} measurements distinguish ordinary sensor behaviour
+from an anomalous plateau while controlling false alarms? I will formulate this as binary
+hypothesis testing: $H_0$ represents an ordinary operating regime and $H_1$ a plateau-type
+anomaly. The core study will use historical records from three to five sensors on one LEO
+hillslope. The aim is to identify suspect data intervals; a statistical alarm alone will not
+establish the physical cause of a malfunction.
+
+\textbf{Methods and connection to ECE 639.}
+Candidate methods are Gaussian parameter estimation, likelihood-ratio testing,
+Neyman--Pearson threshold selection, and receiver operating characteristic (ROC) analysis.
+Mean and variance will be the initial features; diurnal spectral power may be considered
+as a limited extension motivated by the audit. The central design criterion is
+\[
+\text{maximize }P_{\mathrm D}\quad\text{subject to }P_{\mathrm{FA}}\leq\alpha,
+\]
+where $P_{\mathrm D}$ and $P_{\mathrm{FA}}$ are detection and false-alarm probabilities per
+observation window. I will derive a detector under an explicit statistical model and
+examine the effect of window length and temporal dependence on its error rates.
+
+\textbf{Initial plan and original contribution.}
+First, select and document representative records, accounting for error codes, repeated
+timestamps, and changes in sampling cadence while retaining plateau values for analysis.
+Next, compare the derived detector with a simple concentration threshold using simulations
+with known states and separate historical periods for fitting, threshold calibration, and
+evaluation. Audit classifications will be treated as provisional evidence, not independent
+ground truth. The contribution will be a reproducible statistical assessment of detection
+performance and its limitations, extending the existing forensic descriptions.
+
+\textbf{Collaboration and expected outcome.}
+I will conduct the study in collaboration with Prof.\ Ildar Gabitov, with the intention of
+developing the results into a jointly authored article. My ECE 639 contribution will be the
+statistical formulation, derivation, and evaluation. The deliverable will be a manuscript
+prepared for potential journal submission, structured as a scientific article with an
+introduction, methods, results, discussion, conclusions, and references, together with
+reproducible analysis code.
+
+\vspace{2pt}
+{\footnotesize
+\textbf{Reference.} [1] I.\ Gabitov, \emph{Data Integrity, Sensor Failure Forensics, and Spectral
+Evidence of the Biosphere 2 LEO Subsurface CO\textsubscript{2} Array}, B2 Inverse Dynamics
+Project, internal report, September 14, 2026.
+}
+
+\end{document}
