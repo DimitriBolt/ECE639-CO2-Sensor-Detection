@@ -4,7 +4,7 @@
 
 ### 1. Statistical detection of unreliable CO₂ records · 0:00–0:28
 
-Can a carbon dioxide sensor look perfectly calm when its record deserves a closer look? I studied that question at Biosphere 2 using a short window of measurements. My task was to take a mathematical idea from detection theory, apply it to actual sensor records, and find out which kinds of unusual behavior it can recognize. I will show one case where a familiar detector works and another where a simpler statistic tells us more.
+How can we automatically identify suspicious intervals in carbon dioxide sensor records, even when the reported concentration looks normal? I studied this problem at Biosphere 2 using short windows of real measurements. I will compare statistical detection rules for two patterns: unusually high, nearly constant readings and a loss of variability without a large change in concentration.
 
 ### 2. A laboratory for Earth and space · 0:28–1:05
 
@@ -12,15 +12,15 @@ Biosphere 2 began as an experiment in the self-sustaining environments that peop
 
 ### 3. The reliability problem · 1:05–1:42
 
-Look at the two green dots in the left profile. They measure carbon dioxide at different depths at the same location. The sensor to their right samples another position on the West slope. A nearly constant record poses an immediate question. Is the soil environment really stable, or has the instrument stopped tracking changes? Professor Ildar Gabitov documented suspicious patterns in his audit. I use an alarm to identify a specific interval that deserves a second look.
+Look at the two green dots in the left profile. They measure carbon dioxide at different depths at the same location. The sensor to their right samples another position on the West slope. A nearly constant record poses an immediate question. Is the soil environment really stable, or has the instrument stopped tracking changes? Professor Ildar Gabitov documented suspicious patterns in his audit. I use a statistical alarm to flag an interval for further investigation, not to declare a sensor faulty. I will explain how these alarms are generated when I introduce the detection rules on slide 8.
 
 ### 4. Why a questionable measurement matters · 1:42–2:16
 
-This illustration comes from Lorenz's model of convection. I started the same three equations twice, changing the initial value of one variable by only one ten-thousandth. At the beginning the two traces are almost indistinguishable. Later their peaks occur at different times. The example shows how an input discrepancy can matter when interpreting a nonlinear model. It provides motivation for checking measurements. The sensor experiment itself estimates alarm frequencies and does not measure that dynamical effect.
+This illustration comes from Lorenz's model of convection. I started the same three equations twice, changing the initial value of one variable by only one ten-thousandth. At the beginning the two traces are almost indistinguishable. Later their peaks occur at different times. The example shows how an input discrepancy can matter when interpreting a nonlinear model. This illustrates why measurement quality matters. My project addresses a different question: how to flag suspicious intervals in carbon dioxide records. I do not simulate or measure the effect of sensor errors on climate dynamics.
 
 ### 5. Research question and experimental data · 2:16–2:57
 
-I asked whether sixteen consecutive readings can distinguish a high plateau or reveal a loss of variation at an ordinary level. At the nominal cadence, that is one four-hour observation window. I used a ninety-day extract from West, with the time boundaries shown here. Sensor 1004 supplied the variable reference and sensor 1005 supplied a candidate plateau. Sensor 1020 provided an additional application. Model fitting came first, calibration used later dates, and evaluation used October. The analysis kept gaps and required complete windows.
+I asked whether a short window of sixteen consecutive readings can flag two types of suspicious behavior: a high plateau and unusually small fluctuations at an ordinary concentration. The second type matters because a sensor can stop tracking changes without reporting a high value. At the nominal cadence, sixteen readings represent a four-hour observation window. I used ninety days of records from LEO West, with the time boundaries shown here. Sensor 1004 provided a reference with ordinary variability; sensor 1005 showed a persistent high plateau. I reserved sensor 1020, which has a high level and occasional excursions, for an additional field application. Model fitting came first, calibration used later dates, and evaluation used October. The analysis kept gaps and required complete windows.
 
 ### 6. What an anomaly can look like · 2:57–3:33
 
@@ -28,7 +28,7 @@ These two series come from the same August day. I subtracted each sensor's daily
 
 ### 7. Two statistics from ECE 639 · 3:33–4:13
 
-The mean tells us where the window sits. The variance tells us how far the observations spread around that mean. For independent Gaussian readings with unknown mean and variance, the likelihood depends on the entire window through these two numbers. In that precise sense the pair is sufficient. Professor Changlong Wu asked whether the data actually follow such a model. If the distribution has an unusual tail, or if the order of the readings matters, the two summaries can lose information.
+The mean tells us where the window sits. The variance tells us how far the observations spread around that mean. Likelihood measures how well a specified statistical model accounts for the observed window. For independent Gaussian readings, the likelihood of any mean and variance depends on the window only through these two numbers. In that precise sense the pair is sufficient. Professor Changlong Wu cautioned that the real data may not be Gaussian. If the distribution has unusual tails, or if the order of readings matters, sufficiency is no longer guaranteed. I therefore examine the model fit and test these features directly on real measurement windows.
 
 ### 8. Detector design · 4:13–4:56
 
