@@ -58,6 +58,12 @@ I have incorporated this mini-research project into a larger study of carbon dio
 
 ## Optional responses to questions
 
+### Prof. Wu's question: Why use a Gaussian model if the measurements may not be Gaussian?
+
+**Suggested spoken answer (about 40 seconds).** The Gaussian model was my initial working assumption because it gives a tractable likelihood-ratio detector. Under independent Gaussian sampling, the window mean and variance are sufficient statistics. However, I do not assume that real sensor measurements necessarily satisfy these conditions. I checked the empirical distributions and temporal dependence, and then tested three fixed detection rules on real measurement windows with artificially reduced variability, without adding Gaussian noise. I use the mean and variance as informative features, rather than claiming universal sufficiency. The empirical variance threshold detected the imposed variability loss, but it does not guarantee a five-percent false-alarm probability in the field or identify confirmed physical failures.
+
+**Slides to show:** [slide 14 — Gaussian likelihood and sufficiency](ECE639_CO2_Detection.pdf#page=14) for the mathematical justification; [slide 10 — The field data challenge the Gaussian model](ECE639_CO2_Detection.pdf#page=10) and [slide 15 — Empirical versus model quantiles](ECE639_CO2_Detection.pdf#page=15) for model mismatch; [slide 11 — A quiet window can keep its original mean](ECE639_CO2_Detection.pdf#page=11) for the controlled real-data experiment. On slide 11, point out that the low-variance rule flagged 122 of 136 modified windows versus 6 of 136 originals, while the two fixed Stage 2 rules each retained 3 alarms. The field Gaussian LRT was designed for a high plateau, not the matched-mean alternative; its limited response does not contradict Neyman–Pearson optimality under the specified models.
+
 **14 · Sufficiency.** The within-window sum of squares plus the displacement of the mean accounts for the full quadratic term. Exact sufficiency follows for the independent Gaussian family. Physical failure probabilities need external labels.
 
 **15 · Q–Q plots.** Each row corresponds to a sensor. The left and middle columns compare with Gaussian reference quantiles. The right column compares variance with a scaled chi-square reference. Systematic curvature or separation from the diagonal shows where that reference fails.
