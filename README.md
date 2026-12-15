@@ -6,6 +6,7 @@ Can a four-hour window of CO₂ readings flag an unusual level or a loss of vari
 
 | Material | Open |
 |---|---|
+| **Final paper** | [English PDF](final_paper/ECE639_Final_Paper_EN.pdf) · [Русский PDF](final_paper/ECE639_Final_Paper_RU.pdf) · [LaTeX and build instructions](final_paper/README.md) · [Checks](final_paper/CHECKS.md) |
 | Project proposal | [PDF](output/pdf/ECE_639_Project_Proposal_CO2_Dimitri_Bolt.pdf) · [LaTeX](output/pdf/ECE_639_Project_Proposal_CO2_Dimitri_Bolt.tex) |
 | Progress report | [English](progress/ECE639_CO2_Progress_Report_EN.pdf) · [Русский](progress/ECE639_CO2_Progress_Report_RU.pdf) |
 | Stage 1 · preparation, availability and time series | [Results notebook](output/ece639_co2/01_data_preparation.ipynb) · [Report](output/ece639_co2/reports/stage01_report_ru.md) |

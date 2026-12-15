@@ -2,11 +2,11 @@
 
 **ECE 639 · Fall 2026 · Dimitri Bolt · University of Arizona**
 
-[English manuscript](ECE639_Final_Paper_EN.pdf) · [Русский учебный текст](ECE639_Final_Paper_RU.pdf) · [Claim and figure map](CLAIMS.md) · [Verification record](CHECKS.md)
+[Final paper in English](ECE639_Final_Paper_EN.pdf) · [Русский учебный текст](ECE639_Final_Paper_RU.pdf) · [Claim and figure map](CLAIMS.md) · [Verification record](CHECKS.md)
 
 A high reading and a loss of variation call for different checks. When the standard deviation in 136 measured windows was halved at fixed means, low-variance alarms rose from 6 to 122. The concentration rule and the fixed high-plateau likelihood ratio each kept the same three alarms. No independent failure labels were available.
 
-Both editions have 10 main pages, one page of references and four appendices. The independent scientific review accepted the analysis with minor editorial revisions. This branch updates the LaTeX sources; its tracked PDFs remain the previously verified review edition until rebuilt and checked. Nothing in this directory records a course submission.
+Each edition contains 10 pages of main text, one page of references and four appendices. Both PDFs incorporate the five editorial recommendations from the independent scientific review. The [verification record](CHECKS.md) identifies where each change appears.
 
 ## Reading guide
 
@@ -62,4 +62,4 @@ This option verifies the four input digests, rechecks training statistics, recal
 
 Обе версии используют одни и те же рисунки с английскими подписями. В таблицах десятичная точка сохранена для прямого сопоставления чисел. Русский текст поясняет вывод формул и интерпретацию результатов. Ссылки на исходные расчёты собраны в [карте соответствия](CLAIMS.md).
 
-По syllabus, стр. 7, за текст и корректность отвечает студент. Автор подтвердил допустимость AI для проекта и согласовал редакционные изменения. Перед сдачей необходимо проверить окончательный текст, выполнить `make -C final_paper check` и визуально проверить оба PDF. Изменение колонтитула не подтверждает авторство или факт сдачи. Русская версия предназначена для чтения и подготовки.
+Окончательная редакция учитывает пять согласованных замечаний рецензента. В [протоколе проверки](CHECKS.md) указаны соответствующие страницы. По правилам курса за содержание и сдачу статьи отвечает студент.

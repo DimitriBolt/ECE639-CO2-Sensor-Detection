@@ -6,6 +6,7 @@ ECE 639 · Аризонский университет · Dimitri Bolt · осе
 
 | Материал | Файлы |
 |---|---|
+| **Итоговая статья** | [PDF на английском](final_paper/ECE639_Final_Paper_EN.pdf) · [PDF на русском](final_paper/ECE639_Final_Paper_RU.pdf) · [LaTeX и сборка](final_paper/README.md) · [Проверки](final_paper/CHECKS.md) |
 | Proposal | [PDF](output/pdf/ECE_639_Project_Proposal_CO2_Dimitri_Bolt.pdf) · [LaTeX](output/pdf/ECE_639_Project_Proposal_CO2_Dimitri_Bolt.tex) |
 | Progress Report | [Русский](progress/ECE639_CO2_Progress_Report_RU.pdf) · [English](progress/ECE639_CO2_Progress_Report_EN.pdf) |
 | Этап 1. Подготовка и описание данных | [Результаты](output/ece639_co2/01_data_preparation.ipynb) · [Отчёт](output/ece639_co2/reports/stage01_report_ru.md) |
