@@ -6,7 +6,7 @@
 
 A high reading and a loss of variation call for different checks. When the standard deviation in 136 measured windows was halved at fixed means, low-variance alarms rose from 6 to 122. The concentration rule and the fixed high-plateau likelihood ratio each kept the same three alarms. No independent failure labels were available.
 
-Both editions have 10 main pages, one page of references and four appendices. The English manuscript is a **review draft**. Independent review and the student's own writing, verification and approval are pending. Nothing in this directory records a course submission.
+Both editions have 10 main pages, one page of references and four appendices. The independent scientific review accepted the analysis with minor editorial revisions. This branch updates the LaTeX sources; its tracked PDFs remain the previously verified review edition until rebuilt and checked. Nothing in this directory records a course submission.
 
 ## Reading guide
 
@@ -48,7 +48,7 @@ make -C final_paper verify
 make -C final_paper check
 ```
 
-The first command checks the saved simulation scores, the archived summaries and the numerical entries of all seven LaTeX tables. The second also builds both PDFs and checks the final logs, page layout, embedded fonts, labels and references. The page checks encode this review edition's layout.
+The first command checks the saved simulation scores, the archived summaries and the numerical entries of all seven LaTeX tables. The second also builds both PDFs and checks the final logs, page layout, embedded fonts, labels and references. The page checks encode the established 15-page layout and must be rerun after revisions.
 
 For a point-by-point check against the existing frozen course extract, supply the directory containing `data/` and `tables/` as described in [Data access](../DATA_ACCESS.md).
 
@@ -62,4 +62,4 @@ This option verifies the four input digests, rechecks training statistics, recal
 
 Обе версии используют одни и те же рисунки с английскими подписями. В таблицах десятичная точка сохранена для прямого сопоставления чисел. Русский текст поясняет вывод формул и интерпретацию результатов. Ссылки на исходные расчёты собраны в [карте соответствия](CLAIMS.md).
 
-По syllabus, стр. 7, за текст и корректность отвечает студент. Для сдачи автору предстоит изложить материал в собственной редакции, проверить вклад и описание применения AI на стр. 10, учесть независимую рецензию и утвердить итоговый текст. Только после этого в [main.tex](main.tex) перед `\input{layout}` можно добавить `\def\AuthorEdition{1}` и повторить `make -C final_paper en`. Эта строка меняет колонтитул английской версии. Она сама по себе не подтверждает авторство. Русская версия остаётся учебной.
+По syllabus, стр. 7, за текст и корректность отвечает студент. Автор подтвердил допустимость AI для проекта и согласовал редакционные изменения. Перед сдачей необходимо проверить окончательный текст, выполнить `make -C final_paper check` и визуально проверить оба PDF. Изменение колонтитула не подтверждает авторство или факт сдачи. Русская версия предназначена для чтения и подготовки.
