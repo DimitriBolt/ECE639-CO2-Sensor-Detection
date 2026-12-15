@@ -1,0 +1,170 @@
+% Numeric tables, model identities and figure sources are shared by both editions.
+% The profile graphic reproduces the three selected positions on slide 3.
+\newcommand{\profilefigure}{%
+\par\smallskip
+\begin{minipage}[c]{.392\linewidth}
+\centering
+\begin{tikzpicture}[x=.91cm,y=.83cm,font=\sffamily]
+\fill[Mist] (0,0) rectangle (6,-4.2);
+\draw[Ink,thick] (0,0)--(6,0);
+\node[above right,Slate,font=\sffamily\small] at (0,0) {Basalt surface at $y=18$ m};
+\foreach \x/\lab in {2/1,4.6/4}{
+  \draw[Slate,dashed] (\x,0)--(\x,-3.56);
+  \node[Slate,font=\sffamily\footnotesize] at (\x,-3.85){$x=\lab$ m};}
+\foreach \y/\lab in {-.8/5,-2.55/20}{
+  \node[Slate,anchor=west,font=\sffamily\small] at (.08,\y){\lab\ cm};}
+\foreach \x/\y/\id in {2/-.8/1004,4.6/-.8/1005,2/-2.55/1020}{
+  \fill[Teal] (\x,\y) circle(3pt);
+  \node[anchor=west,Ink,font=\sffamily\small\bfseries] at (\x+.11,\y){\id};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.572\linewidth}
+\captionof{figure}{Selected West sensors. The vertical axis shows depth below the surface. The sketch gives the measured positions without implying equal spacing.}\label{fig:profile}
+\smallskip
+\ed{At 5 cm, the records compare two horizontal locations. At $x=1$ m, they compare two depths. The contrast between 1004 and 1005 therefore includes a change of location.}
+{На глубине 5 см можно сравнить две точки склона. При $x=1$ м можно сопоставить две глубины. Различие между 1004 и 1005 включает и влияние положения датчика.}
+\end{minipage}\par\smallskip}
+\newcommand{\trainingtable}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{Training estimates from 4,317 valid readings per sensor. SD denotes standard deviation.}{Оценки по 4\,317 пригодным обучающим отсчётам каждого датчика. SD означает стандартное отклонение.}}\label{tab:train}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+\ed{Sensor}{Датчик} & $\widehat\mu$ (ppm) & SD (ppm) & \ed{Role in the experiment}{Роль в эксперименте}\\
+\midrule
+1004 & 571.69 & 40.80 & \ed{Variable reference, $H_0$}{Изменчивый фон, $H_0$}\\
+1005 & 5\,000.25 & 3.83 & \ed{High plateau, $H_{1A}$}{Высокое плато, $H_{1A}$}\\
+1020 & 6\,994.32 & 125.70 & \ed{Additional field comparison}{Дополнительный полевой пример}\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+\newcommand{\errors}{\matheq{eq:error}{
+\pfa=E_0[\delta(Y)],\qquad \pd=E_1[\delta(Y)],\qquad \pmiss=1-\pd.}}
+\newcommand{\npobjective}{\matheq{eq:np}{
+\underset{\delta}{\mathrm{maximize}}\ \pd \qquad \ed{\text{subject to}}{\text{при условии}}\quad \pfa\leq\alpha,\qquad\alpha=0.05.}}
+\newcommand{\density}{\matheq{eq:density}{
+p_j(y)=\prod_{i=1}^{n}\frac{\exp[-(y_i-\mu_j)^2/(2\sigma_j^2)]}{\sqrt{2\pi}\sigma_j}
+=(2\pi\sigma_j^2)^{-n/2}
+\exp\!\left[-\frac{\sum_{i=1}^n(y_i-\mu_j)^2}{2\sigma_j^2}\right].}}
+\newcommand{\fit}{\matheq{eq:fit}{
+\widehat\mu=\frac{1}{N}\sum_{i=1}^N x_i,\qquad
+\widehat{\sigma}^2=\frac{1}{N}\sum_{i=1}^N(x_i-\widehat\mu)^2.}}
+\newcommand{\moments}{\matheq{eq:moments}{
+m=\frac{1}{n}\sum_i y_i,\qquad v=\frac{1}{n}\sum_i(y_i-m)^2,\qquad
+\sum_i(y_i-\mu)^2=n\{v+(m-\mu)^2\}.}}
+\newcommand{\logratio}{\matheq{eq:lrt}{
+T_k(y)=\log\frac{p_{1k}(y)}{p_0(y)}
+=n\log\frac{\sigma_0}{\sigma_{1k}}+\frac{n}{2}
+\left[\frac{v+(m-\mu_0)^2}{\sigma_0^2}
+-\frac{v+(m-\mu_{1k})^2}{\sigma_{1k}^2}\right].}}
+\newcommand{\equalmean}{\matheq{eq:b}{
+T_B(y)=n\log\frac{\sigma_0}{\sigma_{1B}}
+-\frac{n}{2}\left(\frac{1}{\sigma_{1B}^2}-\frac{1}{\sigma_0^2}\right)
+\{v+(m-\mu_0)^2\}.}}
+\newcommand{\ordercut}{\matheq{eq:cut}{
+r=1+\lceil(M-1)(1-\alpha)\rceil,\qquad
+c=T_{(r)},\qquad\delta(y)=\ind\{T(y)>c\}.}}
+\newcommand{\fieldtable}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{Field decisions for $n=16$. Cutoffs are rounded for display.}{Полевые правила при $n=16$. Пороги в таблице округлены.}}\label{tab:cuts}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\ed{Detector}{Детектор} & \ed{Alarm condition}{Условие тревоги} &\ed{Calibration alarms}{Тревоги при калибровке}\\
+\midrule
+\ed{Concentration}{Концентрация} & $m>624.6666$ ppm & $102/2\,049$\\
+\ed{Field Gaussian LRT}{Полевой LRT} & $T_A>-10\,433\,218.0801$ & $102/2\,049$\\
+\ed{Low variance}{Низкая дисперсия} & $v<106.2188$ ppm$^2$ & $102/2\,049$\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+\newcommand{\roctable}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{Independent Gaussian test windows at $n=16$. The last two columns describe detection at the calibrated cutoff and ranking over all cutoffs.}{Независимые гауссовские окна при $n=16$. Два последних столбца показывают обнаружения при выбранном пороге и ранжирование по всем порогам.}}\label{tab:roc}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+\ed{Scenario}{Сценарий} & \ed{Rule}{Правило} & $\sfa$ & \ed{Detected under $H_1$}{Обнаружено при $H_1$} & AUC\\
+\midrule
+A & $\meanstat$ & 0.04805 & $20\,000/20\,000$ & 1.0000\\
+A & $T_A$ & 0.04770 & $20\,000/20\,000$ & 1.0000\\
+B & $\meanstat$ & 0.04805 & $0/20\,000$ & 0.5017\\
+B & $T_B$ & 0.05235 & $20\,000/20\,000$ & 1.0000\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+\newcommand{\arvariance}{\matheq{eq:ar}{
+\var_j(m)=\frac{\sigma_j^2}{n}
+\left[1+2\sum_{h=1}^{n-1}\left(1-\frac{h}{n}\right)\rho^h\right].}}
+\newcommand{\changes}{%
+\matheq{eq:shrink}{
+y_i^{(\lambda)}=m+\lambda(y_i-m),\qquad
+m_\lambda=m,\quad v_\lambda=\lambda^2 v,\quad
+\lambda\in\{1,1/2,1/4,1/10\}.}
+}
+\newcommand{\shift}{\matheq{eq:shift}{
+T_A(y^{(\lambda)})-T_A(y)
+=\frac{n}{2}(1-\lambda^2)v\left(\frac{1}{\sigma_{1A}^2}-\frac{1}{\sigma_0^2}\right)\geq 0.}}
+\newcommand{\pairedtable}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{Alarms out of 136 paired windows. The final column gives the change for the variance rule from the original, in percentage points, with a 95\% block bootstrap interval.}{Число тревог в 136 парных окнах. Справа показан прирост для правила низкой дисперсии в процентных пунктах и 95\%-й интервал блочного бутстрэпа.}}\label{tab:paired}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$\lambda$ & $\meanstat$ & $\field$ & $\lowstat$ & \ed{Change [95\% interval]}{Прирост [95\%-й интервал]}\\
+\midrule
+$1$ & 3 & 3 & 6 & \ed{Original}{Исходные окна}\\
+$1/2$ & 3 & 3 & 122 & $+85.3\quad[79.6,\,90.6]$\\
+$1/4$ & 3 & 3 & 135 & $+94.9\quad[90.5,\,98.5]$\\
+$1/10$ & 3 & 3 & 136 & $+95.6\quad[92.0,\,98.6]$\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+\newcommand{\fieldrates}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{October alarms / eligible rolling windows. Both Stage 2 rules gave these counts.}{Тревоги в октябре / допустимые скользящие окна. Решения двух правил этапа 2 совпали.}}\label{tab:real}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\ed{Sensor}{Датчик} & $n=4$ & $n=8$ & $n=16$\\
+\midrule
+1004 & $93/2\,180$ & $74/2\,168$ & $61/2\,144$\\
+1005 & $2\,180/2\,180$ & $2\,168/2\,168$ & $2\,144/2\,144$\\
+1020 & $2\,180/2\,180$ & $2\,168/2\,168$ & $2\,144/2\,144$\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+
+\newcommand{\simulationtable}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{Monte Carlo false-alarm fractions against 20,000 null windows per setting.}{Частоты ложных тревог по 20\,000 нулевых окон на условие.}}\label{tab:sim}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\ed{Evaluation}{Оценка} & \ed{Calibration}{Калибровка} & $n$ & $\sfa(m)$ & $\sfa(T_A)$ & $\sfa(T_B)$\\
+\midrule
+i.i.d. & i.i.d. & 4 & 0.04770 & 0.04740 & 0.04935\\
+i.i.d. & i.i.d. & 8 & 0.05085 & 0.05105 & 0.04800\\
+i.i.d. & i.i.d. & 16 & 0.04805 & 0.04770 & 0.05235\\
+AR(1) & i.i.d. & 4 & 0.14675 & 0.14695 & 0.08135\\
+AR(1) & i.i.d. & 8 & 0.17475 & 0.17550 & 0.10690\\
+AR(1) & i.i.d. & 16 & 0.19755 & 0.19755 & 0.12145\\
+AR(1) & AR(1) & 4 & 0.05080 & 0.05080 & 0.04780\\
+AR(1) & AR(1) & 8 & 0.05265 & 0.05285 & 0.05410\\
+AR(1) & AR(1) & 16 & 0.05405 & 0.05435 & 0.04905\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+\newcommand{\wilsonformula}{\[
+\frac{\hat p+z^2/(2K)\ \pm\ z\sqrt{\hat p(1-\hat p)/K+z^2/(4K^2)}}{1+z^2/K}.
+\]}
+\newcommand{\diagnostictable}{%
+\begin{minipage}{\linewidth}
+\captionof{table}{\ed{Training diagnostics. The last two columns give empirical fractions inside the model's central 95\% ranges for the mean and variance. Both SD columns concern the window mean.}{Диагностика на обучающем периоде. В двух последних столбцах указана доля средних и дисперсий в центральных 95\% соответствующего модельного распределения. Оба столбца SD относятся к средним окон.}}\label{tab:diagnostic}
+\centering\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\ed{Sensor}{Датчик} & \ed{Reading skew}{Асимметрия} & \ed{SD, data (ppm)}{SD, данные (ppm)} & \ed{SD, i.i.d. (ppm)}{SD, i.i.d. (ppm)} & $m$ & $v$\\
+\midrule
+1004 & $-1.04$ & 37.23 & 10.20 & 52.8\% & 1.9\%\\
+1005 & $+0.10$ & 1.17 & 0.96 & 89.9\% & 93.3\%\\
+1020 & $-8.95$ & 43.50 & 31.43 & 92.1\% & 21.3\%\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+\newcommand{\pairedformula}{\matheq{eq:paired}{
+\widehat\Delta(\lambda)=\frac{1}{136}\sum_{i=1}^{136}
+    \{A_i(\lambda)-A_i(1)\}.}}

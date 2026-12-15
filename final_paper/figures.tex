@@ -1,0 +1,23 @@
+% The two editions deliberately use the same English graphics and captions.
+\newcommand{\plottraces}{%
+\paperfigure{.94}{}{../presentation/assets/ordinary_centered.jpg}{Deviations from the daily mean at 1004 (left) and 1005 (right) on August 20, 2026. The panels share a vertical scale. Centering reveals the difference in spread.\label{fig:trace}}}
+\newcommand{\plotmodels}{%
+\oldplot{.98}{stage02/12_gaussian_density_models}{Marginal Gaussian densities from the training data. The first two panels have separate concentration scales. The last panel isolates a change in variance at a common mean.\label{fig:models}}}
+\newcommand{\plotcurves}{%
+\oldplot{.96}{stage02/14_roc_curves}{Empirical ROC curves for independent Gaussian windows. Columns increase from 4 to 16 readings. Markers give operating points chosen on separate calibration samples. In A the curves coincide. In B the mean score is a poor ranking statistic.\label{fig:roc}}}
+\newcommand{\plotdependence}{%
+\oldplot{.92}{stage02/16_temporal_correlation_effect}{Estimated false-alarm probabilities under independence and under AR(1) dependence. The red series retains the independent cutoff. The green series uses correlated calibration windows. Error bars are pointwise 95\% Wilson intervals.\label{fig:ar}}}
+\newcommand{\plothistograms}{%
+\newplot{.98}{19_distributions}{Training histograms and fitted references. Orange curves show the fitted reading density or its i.i.d. prediction. Dotted curves fit the window means separately. The right column uses a log transformation of the variance and a correspondingly transformed chi-square density.\label{fig:hist}}}
+\newcommand{\plotexample}{%
+\newplot{.70}{21_real_window}{Example from the first eligible 1004 training window. Each trace contracts toward its own original mean. The paired evaluation uses separate October windows.\label{fig:shrink}}}
+\newcommand{\plotobserved}{%
+\oldplot{.9}{stage02/17_real_measurements_and_alarms}{Original October measurements (gray), rolling means (blue) and alarm times for $n=16$. The strips below each trace mark window ends flagged by the concentration rule and the field LRT. The dashed line in the first panel gives the concentration cutoff. Separate vertical scales reveal within-channel fluctuations.\label{fig:field}}}
+\newcommand{\plotlengths}{%
+\oldplot{.9}{stage02/15_detection_vs_window}{Detection by window length under independent sampling. The observed detection fractions coincide at one for A. In B, the LRT fraction is one and the mean-rule fraction is zero. Pointwise Wilson intervals are narrower than the markers.}}
+\newcommand{\plotquantiles}{%
+\newplot{1}{20_quantiles}{Quantile comparisons by sensor and statistic. The fitted Gaussian applies to individual readings. Its i.i.d. implications apply to the other two columns. The variance axes are logarithmic.}}
+\newcommand{\plotcomparison}{%
+\newplot{1}{22_detection_performance}{The left panel compares alarm fractions. The right panel shows the paired change for the low-variance rule relative to the original windows. Error bars show percentile intervals from the circular date-block bootstrap.}}
+\newcommand{\wucomment}{%
+{\small\itshape\color{Slate}“Good. One thing to keep in mind is that the data in your detection problem may not follow a Gaussian model. Therefore, choosing an appropriate representation of the data, such as some form of sufficient statistic, may be important.”\enspace\upshape\cite{feedback}\par}}

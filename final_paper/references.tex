@@ -1,0 +1,53 @@
+\pnext
+\phantomsection
+\pdfbookmark[1]{\ed{References}{Литература}}{refs}
+\begingroup
+\renewcommand{\refname}{\ed{References}{Литература и источники}}
+\setlength{\parskip}{2pt}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{6.5pt}
+\bibitem{leo} University of Arizona, Biosphere 2.
+\href{https://biosphere2.org/research/research-initiatives/landscape-evolution-observatory-leo}{\emph{Landscape Evolution Observatory (LEO)}}.
+Facility and instrumentation overview. Accessed December 15, 2026.
+\bibitem{audit} I.~Gabitov.
+\emph{Data Integrity, Sensor Failure Forensics, and Spectral Evidence of the Biosphere 2 LEO Subsurface \co{} Array}.
+B2 Inverse Dynamics Project, internal report, September 14, 2026.
+\bibitem{proposal} D.~Bolt. \emph{Statistical Detection of Unreliable \co{} Sensor Records at Biosphere 2}.
+ECE 639 project proposal, University of Arizona, September 22, 2026.
+\bibitem{data} Landscape Evolution Observatory Project, Biosphere 2, University of Arizona.
+LEO West subsurface \co{} and associated channel inventory, local SensorDB research extract, August 1--October 29, 2026. Project archive, Stage 1.
+\bibitem{progress} D.~Bolt. \emph{Statistical Detection of Unreliable \co{} Sensor Records at Biosphere 2}.
+ECE 639 progress report, English and Russian editions, October 30, 2026. University of Arizona.
+\bibitem{wu} C.~Wu. \emph{ECE 639, Detection and Estimation in Engineering Systems}.
+University of Arizona, Fall 2026. Week 2, Bayesian Optimal Rule Design. Week 3, Neyman--Pearson and Minimax Testing, Theorem 3.1. Week 4, Composite Hypothesis Testing, Example 3.4. Week 6, Stochastic Signal Detection in Gaussian Noise.
+\bibitem{np} J.~Neyman and E.~S. Pearson. On the problem of the most efficient tests of statistical hypotheses.
+\emph{Philosophical Transactions of the Royal Society of London, Series A}, 231, 289--337, 1933.
+\href{https://doi.org/10.1098/rsta.1933.0009}{doi:10.1098/rsta.1933.0009}.
+\bibitem{auc} J.~A. Hanley and B.~J. McNeil.
+The meaning and use of the area under a receiver operating characteristic (ROC) curve.
+\emph{Radiology}, 143(1), 29--36, 1982.
+\href{https://doi.org/10.1148/radiology.143.1.7063747}{doi:10.1148/radiology.143.1.7063747}.
+\bibitem{feedback} C.~Wu. Feedback on the ECE 639 project progress report concerning Gaussian assumptions and sufficient statistics. Personal communication, Fall 2026.
+\bibitem{wilson} E.~B. Wilson. Probable inference, the law of succession, and statistical inference.
+\emph{Journal of the American Statistical Association}, 22(158), 209--212, 1927.
+\href{https://doi.org/10.1080/01621459.1927.10502953}{doi:10.1080/01621459.1927.10502953}.
+\bibitem{block} D.~N. Politis and J.~P. Romano.
+\href{https://statistics.stanford.edu/technical-reports/circular-block-resampling-procedure-stationary-data}{\emph{A Circular Block-Resampling Procedure for Stationary Data}}.
+Stanford University, Department of Statistics, Technical Report EFS NSF 370, March 1991.
+\end{thebibliography}
+\endgroup
+
+\subsection*{\ed{Data acknowledgment and reproducibility}{Источник данных и воспроизводимость}}
+Data for this study were provided by the Landscape Evolution Observatory Project, Biosphere 2, University of Arizona.
+
+\ed{The archived analysis contains the model estimates, calibration rules, simulated scores, figures and summary tables. A separate claim map links each result to its source in the project archive.}
+{В архиве проекта сохранены параметры моделей, правила калибровки, результаты моделирования, рисунки и сводные таблицы. В отдельной карте соответствия каждое утверждение связано с источником в архиве.}
+\par\smallskip
+\href{https://github.com/DimitriBolt/ECE639-CO2-Sensor-Detection/tree/44fdbcbea2e23041baed8a9e49bcde6931a8bbe8}{\ed{Analysis archive on GitHub, revision}{Архив исследования на GitHub, версия} \texttt{44fdbcb}}\enspace
+\ed{(repository access required).}{(требуется доступ к репозиторию).}
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+\renewcommand{\theHequation}{app.\thesection.\arabic{equation}}

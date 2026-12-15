@@ -1,0 +1,87 @@
+% Layout shared by the English manuscript and the Russian reading edition.
+\usepackage[letterpaper,top=0.94in,bottom=0.90in,left=0.93in,right=0.93in,
+  headheight=23pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont{STIX Two Text}
+\setsansfont{Lato}[Scale=0.90]
+\setmathfont{STIX Two Math}
+\ifRussian
+  \usepackage[english,main=russian]{babel}
+\else
+  \usepackage[english]{babel}
+\fi
+\usepackage{microtype,graphicx,booktabs,tabularx,caption,xcolor,tikz,fancyhdr,titlesec}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{Ink}{HTML}{162E3E}
+\definecolor{Teal}{HTML}{006863}
+\definecolor{Mist}{HTML}{E2F1EE}
+\definecolor{Slate}{HTML}{425D6C}
+\definecolor{Fine}{HTML}{A9C4C4}
+\hypersetup{colorlinks=true,linkcolor=Teal,citecolor=Teal,urlcolor=Teal,
+  pdftitle={Statistical Detection of Unreliable CO₂ Sensor Records at Biosphere 2},
+  pdfauthor={Dimitri Bolt},pdfsubject={ECE 639, University of Arizona, Fall 2026}}
+\newcommand{\ed}[2]{\ifRussian#2\else#1\fi}
+\newcommand{\co}{CO\textsubscript{2}}
+\newcommand{\study}{\ed{LEO West \enspace/\enspace Sensor records}{LEO West \enspace/\enspace Показания датчиков}}
+\newcommand{\statusline}{%
+  \ifRussian Учебная версия для авторской проверки%
+  \else\ifdefined\AuthorEdition Final paper\else Review draft \enspace/\enspace Author approval pending\fi\fi}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Teal}ECE 639\quad\color{Ink}\study}
+\fancyhead[R]{\sffamily\small\color{Slate}Biosphere 2\quad\ed{Fall 2026}{Осень 2026}}
+\fancyfoot[L]{\sffamily\small\color{Slate}\statusline}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Teal}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Fine}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{16.8}{19.2}\selectfont}
+  {\color{Teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Teal}\fontsize{12.5}{15}\selectfont}
+  {\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\newcommand{\lead}[1]{\textbf{\color{Ink}#1}\enspace}
+\newcommand{\pnext}{\par\clearpage}
+\newcommand{\scholartitle}{%
+  {\sffamily\bfseries\color{Ink}\raggedright\fontsize{22.8}{25.3}\selectfont
+   \ed{Statistical Detection of Unreliable\\\co{} Sensor Records at Biosphere 2}%
+      {Статистическое обнаружение недостоверных показаний датчиков \co{} в Biosphere 2}\par}
+  \vspace{6pt}{\sffamily\bfseries\color{Teal}Dimitri Bolt}\enspace
+  {\small\sffamily University of Arizona\quad\textbar\quad Detection and Estimation in Engineering Systems}\par
+  \vspace{5pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.00}
+\AtBeginDocument{\fontsize{10.6}{12.8}\selectfont
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+  \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\raggedbottom
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=Teal},labelsep=period,
+ justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Figure}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{6pt}
+\newcommand{\tabstyle}{\small\sffamily\color{Ink}}
+\newcommand{\paperfigure}[4]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}
+    \centering\includegraphics[width=#1\linewidth,#2]{#3}\par
+    \captionof{figure}{#4}
+  \end{minipage}\par\smallskip}
+% Stage 1/2 raster exports carry a standalone heading. Omit its two lines only.
+\newcommand{\oldplot}[3]{\paperfigure{#1}{trim=0 0 0 39bp,clip}{../output/ece639_co2/figures/#2.png}{#3}}
+\newcommand{\newplot}[3]{\paperfigure{#1}{}{../stage03/figures/#2.jpg}{#3}}
+\newcommand{\pfa}{P_{\mathrm{FA}}}
+\newcommand{\pd}{P_{\mathrm D}}
+\newcommand{\pmiss}{P_{\mathrm{miss}}}
+\newcommand{\sfa}{\widehat{P}_{\mathrm{FA}}}
+\newcommand{\spd}{\widehat{P}_{\mathrm D}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\meanstat}{T_{\mathrm{mean}}}
+\newcommand{\lowstat}{T_{\mathrm{low}}}
+\newcommand{\field}{T_{\mathrm{field}}}
+\newcommand{\Q}{\overline{\Phi}}
+\newcommand{\matheq}[2]{\begin{equation}\label{#1}#2\end{equation}}
+\input{shared}
+\input{figures}

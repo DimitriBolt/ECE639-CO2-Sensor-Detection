@@ -1,0 +1,80 @@
+\pnext
+\section{Likelihood identities and optimality}\label{app:proof}
+\subsection*{Maximum likelihood and the sample reduction}
+For nonconstant training values, write $S=\sum_i(x_i-\bar x)^2>0$. Since $\sum_i(x_i-\bar x)=0$, the residual sum at any $\mu$ is $S+N(\bar x-\mu)^2$. Thus $\bar x$ uniquely maximizes the likelihood in $\mu$ for every $q>0$. The derivative of the profile log likelihood is
+\[
+\frac{d}{dq}\ell(\bar x,q)=-\frac{N}{2q}+\frac{S}{2q^2}=\frac{S-Nq}{2q^2}.
+\]
+Its sign changes from positive to negative at $q=S/N$. This proves \eqref{eq:fit} and explains the variance convention. For a test window, the corresponding factorization through $m$ and $v$ gives
+\[
+\log p_j(y)=-\tfrac n2\log(2\pi)-n\log\sigma_j
+-\frac{n}{2\sigma_j^2}\{v+(m-\mu_j)^2\}.
+\]
+The first term cancels in the log ratio. For equal variances, the difference of squared distances leaves $n(\mu_1-\mu_0)[m-(\mu_0+\mu_1)/2]/\sigma^2$. This also checks the direction of the one-sided rule when the alternative mean is higher.
+
+\subsection*{Why the field score favors a finite range of concentrations}
+For A let $d=\sigma_{1A}^{-2}-\sigma_0^{-2}>0$ and $a=(\mu_{1A}/\sigma_{1A}^2-\mu_0/\sigma_0^2)/d$. Completing the square in \eqref{eq:lrt} gives
+\[
+ T_A(y)=nC-\tfrac{nd}{2}\{v+(m-a)^2\},\qquad
+ C=\log\frac{\sigma_0}{\sigma_{1A}}+
+ \frac{(\mu_{1A}-\mu_0)^2}{2(\sigma_0^2-\sigma_{1A}^2)}.
+\]
+At fixed $v$ this score peaks at $a$. Agreement with the upper mean rule on the field records is sample-specific. Under model $j$, the quantity $n\{v+(m-a)^2\}/\sigma_j^2$ is noncentral chi-square with $n$ degrees of freedom and noncentrality $n(\mu_j-a)^2/\sigma_j^2$.
+
+\subsection*{The Neyman--Pearson comparison}
+For the simple densities $p_0,p_1$, let $\Lambda=p_1/p_0$. Choose $\eta$ so that
+$P_0(\Lambda>\eta)\leq\alpha\leq P_0(\Lambda\geq\eta)$. Define $\phi^*$ to be one above the cutoff and zero below it. If $P_0(\Lambda=\eta)>0$, assign the boundary probability
+\[
+b=\frac{\alpha-P_0(\Lambda>\eta)}{P_0(\Lambda=\eta)}.
+\]
+Then $E_0\phi^*=\alpha$. For any competing rule $0\leq\phi\leq 1$ with $E_0\phi\leq\alpha$, the product $(\phi^*-\phi)(p_1-\eta p_0)$ is nonnegative pointwise. On either side of the boundary the factors have the same sign. Integration gives
+\[
+E_1\phi^*-E_1\phi \ \geq\ \eta(E_0\phi^*-E_0\phi)\ \geq\ 0.
+\]
+This proves the size-constrained claim~\cite{np,wu}. The empirical tests used strict exceedance throughout. Their null size must be assessed under the data-generating distribution.
+
+\subsection*{A limit of the two-moment representation}
+Take independent zero-centered Laplace observations with unknown scale $b_L>0$. Their joint density is proportional, for fixed $b_L$, to $\exp(-\sum_i|y_i|/b_L)$. The vectors $(-1,-1,1,1)$ and $(-\sqrt{2},0,0,\sqrt{2})$ both have $m=0$ and $v=1$, but their sums of absolute values are $4$ and $2\sqrt{2}$. The density ratio for these two samples depends on the scale. The sum of absolute values also varies over neighborhoods on the same centered sphere. Its conditional distribution given the two moments depends on the scale. For a time series, even permuting an otherwise identical set of values can change the likelihood through adjacent products.
+
+\pnext
+\section{Operating points and window length}\label{app:monte}
+\subsection*{Analytical checks under the specified Gaussian model}
+For the upper mean rule at threshold $c$, the model probability under $j$ is
+$\Q\bigl(\sqrt{n}(c-\mu_j)/\sigma_j\bigr)$, where $\Q=1-\Phi$ is the standard normal survival function. In B, put $d=\sigma_{1B}^{-2}-\sigma_0^{-2}>0$. The LRT exceeds $\gamma$ exactly when
+\[
+\sum_i (Y_i-\mu_0)^2 < R,\qquad
+R=\frac{2[n\log(\sigma_0/\sigma_{1B})-\gamma]}{d}.
+\]
+Under either B hypothesis the sum divided by $\sigma_j^2$ has the $\chi^2_n$ law. For $R>0$ the alarm probability is $F_{\chi^2_n}(R/\sigma_j^2)$, and it is zero for $R\leq 0$. The degrees of freedom equal $n$ here because the center is specified. Centering on an estimated window mean instead costs one degree of freedom, as in \eqref{eq:diagnostics}.
+
+\plotlengths
+
+\simulationtable
+
+\subsection*{Sampling uncertainty}
+With $K$ independent evaluation windows at a fixed cutoff and $z=\Phi^{-1}(0.975)$, inversion of $K(\hat p-p)^2\leq z^2p(1-p)$ gives the Wilson interval~\cite{wilson}
+\wilsonformula
+At the two extremes its interior endpoints are $z^2/(K+z^2)$ and $K/(K+z^2)$. The interval conditions on a chosen cutoff. Calibration variability and changes in the observation law are separate issues. The saved simulation uses seed 20261030, with distinct streams for each length, dependence setting and sampling role.
+
+\pnext
+\section{Reading the distribution diagnostics}\label{app:qq}
+For each sorted observation $x_{(i)}$ in a sample of size $L$, the horizontal coordinate is the model quantile $F^{-1}((i-1/2)/L)$. A well-matched model places points near the diagonal. Histogram limits in the main text emphasize the center of the readings and means. The quantile plots retain every order statistic.
+
+\plotquantiles
+
+\diagnostictable
+
+For independent normal readings, an orthogonal rotation of $(Y-\mu\mathbf 1)/\sigma$ has independent standard normal coordinates. Taking its first axis parallel to $\mathbf 1$ leaves $n-1$ squares summing to $nv/\sigma^2$. This explains the reference curve for $v$. With serial dependence, the remaining coordinates need not have unit variance or be independent.
+
+\pnext
+\section{Paired comparison and uncertainty}\label{app:paired}
+Each original window $i$ supplies one complete set of outcomes. Write $A_i(\lambda)$ for the binary alarm under a single fixed rule. At scale $\lambda$ the estimand in the observed sample is the difference in alarm fractions
+\pairedformula
+The 122 alarms at half SD include six windows already flagged in the original records. The numerator of the change is $122-6=116$. Dividing by 136 gives 85.3 percentage points. Keeping the original outcomes together with their transformed versions prevents the same source windows from being counted as independent samples.
+
+\plotcomparison
+
+\subsection*{How the intervals were calculated}
+I grouped windows by their local end date. Each bootstrap replicate draws blocks of three successive dates with replacement from the 23-day calendar~\cite{block}. A block starting at the last date wraps to the first date. Concatenation stops after 23 resampled dates, truncating the last block. Sampling a date carries along every corresponding window, its four variants and the decisions of all three rules. Each replicate divides the sum of paired changes by its own count of resampled windows.
+
+The reported bounds are the 2.5th and 97.5th percentiles of 6,000 replicates with seed 63903. The resampling keeps short runs together and conditions on the thresholds. The choice of a three-day block is a working approximation. Longer persistence, nonstationarity and the short calendar limit the precision of the intervals. Identical outcomes on all observed pairs can yield a zero-width interval for the other rules. This describes the available pairs and offers no assurance of identical decisions on future records.
