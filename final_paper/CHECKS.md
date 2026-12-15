@@ -1,6 +1,8 @@
 # Stage 4 verification record
 
-**15 December 2026 · Review edition**
+**15 December 2026 · Baseline review edition**
+
+The numerical and PDF checks below refer to baseline `71712ebd7aa7711b5aad8fff40567c80db97db37`. Subsequent source-only edits implement the author's agreed R1–R5: clarify the two flagged sensors, explicitly identify the artificial contraction, motivate screening at monitoring scale, distinguish per-window targets from episode-level review, and qualify archive coverage. No analysis input, table, figure, formula or result was changed. The author confirmed AI use is permitted for the project and requested removal of the draft footer and manuscript tool sentence. A fresh build and visual verification of both PDFs remain necessary; this record does not claim that they passed.
 [Read the paper](ECE639_Final_Paper_EN.pdf) · [Учебная версия](ECE639_Final_Paper_RU.pdf) · [Evidence by page](CLAIMS.md) · [Rebuild](README.md)
 
 ## Scope and course material
@@ -37,6 +39,6 @@ The numerical checks read frozen records and existing scores. The optional measu
 
 ## Pending review
 
-1. Independent reader review of the distinction between the two simulated LRTs, the field cutoff and the empirical variance rule, including the scope of the sufficient-statistic argument.
-2. Student revision and approval of the wording, individual contribution and tool acknowledgment before any course submission.
+1. Independent scientific review: accepted with minor revisions; source edits agreed by the author.
+2. Rebuild both PDFs and rerun the numerical and layout checks; the student remains responsible for the final wording, correctness and any required acknowledgment before submission.
 3. Independent physical failure labels remain unavailable. The current results support interval review. They do not estimate a physical failure rate.
